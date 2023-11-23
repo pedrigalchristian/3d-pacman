@@ -1,0 +1,10 @@
+@startuml Hello World
+
+interface Item
+
+Client *-- Item
+
+Item <|-- Toy
+Item <|-- Led
+
+@enduml 
