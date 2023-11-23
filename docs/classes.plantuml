@@ -1,10 +1,38 @@
-@startuml Hello World
+@startuml Pacman
+/'
+Using Factory Method to create 'Pacman' players
+'/
 
-interface Item
+class Client
+{
+    + Pacman factoryMethod()
+}
 
-Client *-- Item
+interface Vehicle
+{
+    # score
+    # id
+    # color
+    + void Move(int x, int y)
+    + void Brake(int x, int y)
+}
+class Pacman
 
-Item <|-- Toy
-Item <|-- Led
+
+interface VehicleFactory
+{
+    + Pacman factoryMethod()
+}
+
+class ConcretePacmanFactory
+{
+    + Vehicle factoryMethod()
+}
+
+Client o--VehicleFactory
+Vehicle <|-- Pacman
+VehicleFactory <|-- ConcretePacmanFactory
+VehicleFactory --> Vehicle
+ConcretePacmanFactory ..> Pacman : <<creates>>
 
 @enduml 
