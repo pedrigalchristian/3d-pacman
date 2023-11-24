@@ -23,8 +23,17 @@ Arrows:
 <li> &lt Object &gt  ..> &lt Object &gt : &lt text &gt  = Dependency with <text> </li>
 </p>
 
+<p>
+Access Specifiers
+<li> `+` = public</li>
+<li> `#` = protected</li>
+<li> `-` = private</li>
+
 2.2 Cheat sheet [here](https://ogom.github.io/draw_uml/plantuml/) and [here](https://blog.anoff.io/puml-cheatsheet.pdf)
 
+2.3 To preview UML diagrams within VS Code, you have to right click on the Editor and select "Preview Current Diagram".
+
+![](../img/preview-uml-diagram.png)
 
 
 Example:

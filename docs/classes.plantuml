@@ -10,9 +10,9 @@ class Client
 
 interface Vehicle
 {
-    # score
-    # id
-    # color
+    # m_score
+    # m_id
+    # m_color
     + void Move(int x, int y)
     + void Brake(int x, int y)
 }
@@ -21,12 +21,12 @@ class Pacman
 
 interface VehicleFactory
 {
-    + Pacman factoryMethod()
+    # Vehicle factoryMethod()
 }
 
 class ConcretePacmanFactory
 {
-    + Vehicle factoryMethod()
+    + Pacman factoryMethod()
 }
 
 Client o--VehicleFactory
@@ -36,3 +36,92 @@ VehicleFactory --> Vehicle
 ConcretePacmanFactory ..> Pacman : <<creates>>
 
 @enduml 
+
+@startuml Lights
+/'  Creation of Tiles and LED lights using Creational (?)
+    or Structural design pattern TODO
+
+    Uses Mediator method to facilitate communication between Tile, Light, and Map classes
+
+
+'/
+
+interface Light
+{
+    - m_color
+    - m_tileID
+    - m_brightness
+    - m_id
+    # void setColor(this)
+    # void turnOn(this)
+    # void turnOn(this)
+    # void setId(Vehicle->m_id id) 
+}
+class LampPost
+{
+    + void setId(Vehicle->m_id id) 
+    + void setColor(this)
+    + void turnOn(this)
+    + void turnOn(this)
+}
+'setId method makes the Vehicle class tightly coupled with LampPost class'
+
+class DummyLight
+{
+    - m_id = NULL;
+    + void setColor(this)
+    + void turnOn(this)
+    + void turnOn(this)
+}
+
+class Tile
+{
+    - vector<Light> m_lights
+    - tuple<int row, int col, int height> m_coord
+}
+
+class Map
+{
+    - vector<Tile> m_tiles
+}
+
+
+class MapManager
+{
+
+}
+'MapManager class is based on the Mediator Behavioral design pattern'
+
+MapManager o-- Map
+MapManager o-- Tile
+MapManager o-- Light
+Light <|-- LampPost
+Light <|-- DummyLight
+Tile o-- Light
+Map o-- Tile
+
+
+@enduml
+
+@startuml PlayerUI
+/'
+    Creation of and behavior patterns between
+    (1) menu, ()
+    (2) users,
+    (3) vehicles (see Car uml), 
+        (3.1) score (Vehicle->m_score)
+        (3.2) color (Vehicle->m_color)
+        (3.3) movement pattern (TODO this is vague)
+    (4) displays
+        (4.1) score led (digital display)
+        (4.2) menu display (LCD Display)
+    (5) sound
+        (5.1) speaker
+    (6) coin acceptor (TODO to start game)
+'/
+@enduml
+
+
+
+
+
