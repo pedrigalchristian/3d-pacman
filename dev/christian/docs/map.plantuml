@@ -35,11 +35,71 @@ class DummyLight
     + void turnOn(this)
 }
 
-class Tile
+interface Tile
 {
-    - vector<Light> m_lights
-    - tuple<int row, int col, int height> m_coord
+    # vector<Light> m_lights
+    # tuple<int row, int col, int height> m_coord
+    # m_angle
 }
+
+class cornerTile
+{
+
+}
+
+class intersectionTile
+{
+
+}
+
+class roadTile
+{
+
+}
+
+class tIntersectionTile
+{
+
+}
+
+/'
+Light id's per tile:
+
+         10 
+         12
+         13
+         14 
+ 1 2 3 4 5 6 7 8 9
+         15
+         16
+         17
+         18
+         19
+
+
+
+'/
+
+/'
+    Light customizations:
+    L, 0, 90, 180, 270
+    +
+    -, 0, 90
+    T, 0, 90, 180, 270
+
+'/
+
+
+/'
+    Tile specs: 6" by 6"
+    Light specs: 2 light per 3 cm
+                 0.67 light per cm
+                 1.70 lights per inch
+    Light per tile length: 10 lights 6 inch ~ 9 lights per 6 inch
+                
+
+
+'/
 
 class Map
 {
@@ -49,6 +109,9 @@ class Map
 
 class MapManager
 {
+    + createMap(n_rows, n_col, n_height)
+    + addTile(vector<Lights>, row, col, height)
+    + 
 
 }
 'MapManager class is based on the Mediator Behavioral design pattern'
