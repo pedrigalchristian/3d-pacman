@@ -23,16 +23,16 @@ enum Event {
     StartGame
 }
 
-interface Context {
-    - state
-    - states
-    + State getState()
-    + setState()
-    + addState()
-    + transition()
-}
+' interface Context {
+'     - state
+'     - states
+'     + State getState()
+'     + setState()
+'     + addState()
+'     + transition()
+' }
 
-class Menu {
+class MenuContext {
     - state
     - states
     + State getState()
@@ -90,9 +90,9 @@ class StartGameState {
     + State handle()
 }
 
-Context <|-- Menu
-Menu o-- State
-State --> Event
+MenuContext o-- State
+MenuContext --> Event
+Event *-- State
 State <|-- OffMenuState
 State <|-- AcceptCoinState1
 State <|-- AcceptCoinState2
