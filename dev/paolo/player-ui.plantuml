@@ -44,49 +44,42 @@ class MenuContext {
 interface State {
     - events
     + setEvent()
-    + setEventValue()
     + State handle()
 }
 
 class OffMenuState {
     - events
     + setEvent()
-    + setEventValue()
     + State handle()
 }
 
 class AcceptCoinState1 {
     - events
     + setEvent()
-    + setEventValue()
     + State handle()
 }
 
 class AcceptCoinState2 {
     - events
     + setEvent()
-    + setEventValue()
     + State handle()
 }
 
 class HomeMenuState {
     - events
     + setEvent()
-    + setEventValue()
     + State handle()
 }
 
 class HowToPlayState {
     - events
     + setEvent()
-    + setEventValue()
     + State handle()
 }
 
 class StartGameState {
     - events
     + setEvent()
-    + setEventValue()
     + State handle()
 }
 
