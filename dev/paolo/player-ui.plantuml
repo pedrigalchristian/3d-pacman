@@ -1,0 +1,81 @@
+@startuml PlayerUI
+/'
+    Creation of and behavior patterns between
+    (1) menu, ()
+    (2) users,
+    (3) vehicles (see Car uml), 
+        (3.1) score (Vehicle->m_score)
+        (3.2) color (Vehicle->m_color)
+        (3.3) movement pattern (TODO this is vague)
+    (4) displays
+        (4.1) score led (digital display)
+        (4.2) menu display (LCD Display)
+    (5) sound
+        (5.1) speaker
+    (6) coin acceptor (TODO to start game)
+'/
+
+enum Event {
+    Start
+    InsertCoin
+    GoHome
+    HowPlay
+    StartGame
+}
+
+interface Context {
+    - state
+    - states
+    + State getState()
+    + setState()
+    + addState()
+    + transition()
+}
+
+class Menu {
+    - state
+    - states
+    + State getState()
+    + setState() 
+    + addState() 
+    + transition()
+}
+
+interface State {
+    - events
+    + setEvent()
+    + setEventValue()
+    + handle()
+}
+
+class AcceptCoinState {
+    - events
+    + setEvent()
+    + setEventValue()
+    + handle()
+}
+
+class HomeMenuState {
+    - events
+    + setEvent()
+    + setEventValue()
+    + handle()
+}
+
+class EditPlayerState {
+    + handle()
+
+} 
+
+class StartGameState {
+    - events
+    + setEvent()
+    + setEventValue()
+    + handle()
+}
+
+class ErrorState {
+    + handle()
+}
+
+@enduml
