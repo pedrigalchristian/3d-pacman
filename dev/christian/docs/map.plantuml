@@ -6,7 +6,6 @@
 
 
 '/
-
 interface Light
 {
     - m_color
@@ -40,6 +39,8 @@ interface Tile
     # vector<Light> m_lights
     # tuple<int row, int col, int height> m_coord
     # m_angle
+    # void addLights(vector<Lights>)
+
 }
 
 class cornerTile
@@ -57,7 +58,7 @@ class roadTile
 
 }
 
-class tIntersectionTile
+class tJunctionTile
 {
 
 }
@@ -101,28 +102,80 @@ Light id's per tile:
 
 '/
 
-class Map
+/' Example client code:
+
+ // Create total amount of dummy lights
+ num_lights = 100;
+ vector<Light*> lights;
+ for (int i = 0; i < num_lights; i++)
+ {
+    lights[i] = new createDummyLight(i);
+ }
+
+ int rows = 3;
+ int cols = 3;
+ int floors = 3;
+ Map myMap = new 3dPacmanMap(rows, cols, floors);
+
+ // Fill in map with tiles
+ for (int i = 0; i < floors; i++)
+ {
+ 3dPacmanMap->addNewTile(1, 1, i, new CornerTile(270));
+ 3dPacmanMap->addNewTile(1, 2, i, new roadTile());
+ 3dPacmanMap->addNewTile(1, 3, i, new CornerTile(180));
+ 3dPacmanMap->addNewTile(2, 1, i, new roadTile(90));
+ 3dPacmanMap->addNewTile(2, 2, i, new roadTile());
+ 3dPacmanMap->addNewTile(2, 3, i, new roadTile(90));
+ 3dPacmanMap->addNewTile(3, 1, i, new CornerTile());
+ 3dPacmanMap->addNewTile(3, 2, i, new roadTile());
+ 3dPacmanMap->addNewTile(3, 3, i, new cornerTile());
+ }
+
+ 3dPacmanMap->getTile(1, 1, i)->assignLights(
+    lights[1],
+    lights[2],
+    lights[3],
+    lights[4],
+    lights[5],
+    lights[6],
+    lights[7],
+    lights[8],
+    lights[9],
+ );
+
+ 3dPacman->getTile(1, 1, 1)->convertToLampPost(lights[5]);
+ // 
+'/
+
+class 3dPacmanMap
+{
+    # createMap(n_rows, n_col, n_height)
+    # addTile(Tile, row, col, height)
+    + void createPacmanMap()
+}
+
+
+Interface Map
 {
     - vector<Tile> m_tiles
-}
-
-
-class MapManager
-{
-    + createMap(n_rows, n_col, n_height)
-    + addTile(vector<Lights>, row, col, height)
-    + 
+    # createMap(n_rows, n_col, n_height)
+    # addTile(Tile, row, col, height)
 
 }
-'MapManager class is based on the Mediator Behavioral design pattern'
 
-MapManager o-- Map
-MapManager o-- Tile
-MapManager o-- Light
+Tile <|-- cornerTile
+Tile <|-- roadTile
+Tile <|-- intersectionTile
+Tile <|-- tJunctionTile
+
+Map <|-- 3dPacmanMap
 Light <|-- LampPost
 Light <|-- DummyLight
+
+3dPacmanMap o-- Tile
+3dPacmanMap o-- Light
 Tile o-- Light
-Map o-- Tile
+
 
 
 @enduml
