@@ -1,4 +1,4 @@
-// lights.h
+// light.h
 #pragma once
 
 #include <FastLED.h>

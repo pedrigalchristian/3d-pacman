@@ -117,38 +117,38 @@ Light id's per tile:
  int rows = 3;
  int cols = 3;
  int floors = 3;
- Map myMap = new 3dPacmanMap(rows, cols, floors);
+ Map myMap = new PacmanMap(rows, cols, floors);
 
  // Fill in map with tiles --> Perhaps this is buildEmptyMap()
  for (int i = 0; i < floors; i++)
  {
- 3dPacmanMap->addNewTile(1, 1, i, new CornerTile(270));
- 3dPacmanMap->addNewTile(1, 2, i, new roadTile());
- 3dPacmanMap->addNewTile(1, 3, i, new CornerTile(180));
- 3dPacmanMap->addNewTile(2, 1, i, new roadTile(90));
- 3dPacmanMap->addNewTile(2, 2, i, new roadTile());
- 3dPacmanMap->addNewTile(2, 3, i, new roadTile(90));
- 3dPacmanMap->addNewTile(3, 1, i, new CornerTile());
- 3dPacmanMap->addNewTile(3, 2, i, new roadTile());
- 3dPacmanMap->addNewTile(3, 3, i, new cornerTile());
+ PacmanMap->addNewTile(1, 1, i, new CornerTile(270));
+ PacmanMap->addNewTile(1, 2, i, new roadTile());
+ PacmanMap->addNewTile(1, 3, i, new CornerTile(180));
+ PacmanMap->addNewTile(2, 1, i, new roadTile(90));
+ PacmanMap->addNewTile(2, 2, i, new roadTile());
+ PacmanMap->addNewTile(2, 3, i, new roadTile(90));
+ PacmanMap->addNewTile(3, 1, i, new CornerTile());
+ PacmanMap->addNewTile(3, 2, i, new roadTile());
+ PacmanMap->addNewTile(3, 3, i, new cornerTile());
 
  --> Perhaps this is FillMapWithLights
- 3dPacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
+ PacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
 
  --> Perhaps this is AssignLampPosts()
- 3dPacman->getTile(1, 1, i)->convertToLampPost(5);
+ PacmanMap->getTile(1, 1, i)->convertToLampPost(5);
 
 
- 3dPacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
- 3dPacman->getTile(1, 1, i)->convertToLampPost(5);
+ PacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
+ PacmanMap->getTile(1, 1, i)->convertToLampPost(5);
 
 
- 3dPacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
- 3dPacman->getTile(1, 1, i)->convertToLampPost(5);
+ PacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
+ PacmanMap->getTile(1, 1, i)->convertToLampPost(5);
 
 
- 3dPacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
- 3dPacman->getTile(1, 1, i)->convertToLampPost(5);
+ PacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
+ PacmanMap->getTile(1, 1, i)->convertToLampPost(5);
 
 
  }
@@ -180,34 +180,60 @@ this.LightsOfTiles[TilesOfMap[1][1][1]] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
 
 '/
 
-class 3dPacmanMap
-{
-    # createMap(n_rows, n_col, n_height)
-    # addTile(Tile, row, col, height)
-    + void createPacmanMap()
-}
+/' New client, now incoporating pacman_map.h
+
+    
+
+'/
 
 
 Interface Map
 {
-    - vector<Tile> m_tiles
-    # createMap(n_rows, n_col, n_height)
-    # addTile(Tile, row, col, height)
+    - map<Tile*, vector<Lights*>> LightsOfTiles
+    - vector<vector<vector<Tile*>> TilesOfMap
+    - addTile(Tile, row, col, height)
+    # getTile(row, col, height)
+    + void buildEmptyMap(n_rows, n_col, n_height)
+    + void assignLightsToTiles()
+    + void upgradeLightsToLampPosts()
+    + void printMap()
 
 }
+
+class PacmanMap
+{
+    - map<Tile*, vector<Lights*>> LightsOfTiles
+    - vector<vector<vector<Tile*>> TilesOfMap
+    - addTile(Tile, row, col, height)
+    # getTile(row, col, height)
+    + void buildEmptyMap(n_rows, n_col, n_height)
+    + void assignLightsToTiles()
+    + void upgradeLightsToLampPosts()
+    + void printMap()
+
+}
+
+
+class Client
+{
+    + PacmanMap
+}
+
 
 Tile <|-- cornerTile
 Tile <|-- roadTile
 Tile <|-- intersectionTile
 Tile <|-- tJunctionTile
 
-Map <|-- 3dPacmanMap
+Map <|-- PacmanMap
 Light <|-- LampPost
 Light <|-- DummyLight
 
-3dPacmanMap o-- Tile
-3dPacmanMap o-- Light
+PacmanMap o-- Tile
+PacmanMap o-- Light
 Tile o-- Light
+
+Client --> PacmanMap
 
 
 
