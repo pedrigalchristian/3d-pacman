@@ -106,10 +106,12 @@ Light id's per tile:
 
  // Create total amount of dummy lights
  num_lights = 100;
+ uint8 light_pin = 2;
  vector<Light*> lights;
+
  for (int i = 0; i < num_lights; i++)
  {
-    lights[i] = new createDummyLight(i);
+    lights[i] = new createDummyLight(i, light_pin);
  }
 
  int rows = 3;
@@ -117,7 +119,7 @@ Light id's per tile:
  int floors = 3;
  Map myMap = new 3dPacmanMap(rows, cols, floors);
 
- // Fill in map with tiles
+ // Fill in map with tiles --> Perhaps this is buildEmptyMap()
  for (int i = 0; i < floors; i++)
  {
  3dPacmanMap->addNewTile(1, 1, i, new CornerTile(270));
@@ -129,22 +131,53 @@ Light id's per tile:
  3dPacmanMap->addNewTile(3, 1, i, new CornerTile());
  3dPacmanMap->addNewTile(3, 2, i, new roadTile());
  3dPacmanMap->addNewTile(3, 3, i, new cornerTile());
+
+ --> Perhaps this is FillMapWithLights
+ 3dPacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
+
+ --> Perhaps this is AssignLampPosts()
+ 3dPacman->getTile(1, 1, i)->convertToLampPost(5);
+
+
+ 3dPacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
+ 3dPacman->getTile(1, 1, i)->convertToLampPost(5);
+
+
+ 3dPacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
+ 3dPacman->getTile(1, 1, i)->convertToLampPost(5);
+
+
+ 3dPacmanMap->getTile(1, 1, i)->assignLights(1, 2, 3, 4, 5, 6, 7, 8, 9);
+ 3dPacman->getTile(1, 1, i)->convertToLampPost(5);
+
+
  }
 
- 3dPacmanMap->getTile(1, 1, i)->assignLights(
-    lights[1],
-    lights[2],
-    lights[3],
-    lights[4],
-    lights[5],
-    lights[6],
-    lights[7],
-    lights[8],
-    lights[9],
- );
 
- 3dPacman->getTile(1, 1, 1)->convertToLampPost(lights[5]);
- // 
+
+
+
+
+
+
+'/
+
+/' Attributes of Map class
+
+map<Tile*, vector<Lights*>> LightsOfTiles;
+
+vector<vector<vector<Tile>> TilesOfMap(
+    depth, vector<vector<Tile> (
+        rows, vector<Tile> (
+            cols, new Tile()
+        )
+    )
+);
+
+this.LightsOfTiles[TilesOfMap[1][1][1]] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+
+
+
 '/
 
 class 3dPacmanMap
