@@ -44,7 +44,7 @@ class StateNode {
     + bool operator!=(const StateNode& rhs);
 }
 
-StateNode o-- MenuGraph
-Event o-- MenuGraph
+StateNode <.. MenuGraph : <<depends>>
+Event <.. MenuGraph : <<depends>>
 
 @enduml
