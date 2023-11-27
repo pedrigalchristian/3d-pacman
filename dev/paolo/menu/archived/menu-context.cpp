@@ -46,3 +46,14 @@ void MenuContext::addState(State state)
 {
     (this->states).push_back(state);
 }
+
+/**
+ * Adds another state to the Menu FSM
+ * @param state state to add to FSM
+ */
+State MenuContext::transition(Event event) 
+{
+    State newState = (this->state).handle(event);
+    this->state = newState;
+    return newState;
+}

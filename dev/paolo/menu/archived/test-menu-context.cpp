@@ -6,7 +6,7 @@
 #include "event.h"
 
 int main() {
-    
+
     std::cout << "****** Testing State class ******" << std::endl;
     
     // Testing State(std::string name), getName()
@@ -61,6 +61,23 @@ int main() {
     std::cout << "MenuContext(State state, std::vector<State> states): Pass" << std::endl;
     std::cout << "addState(State state): Pass" << std::endl;
     std::cout << "getStates(): Pass" << std::endl;
+
+    // Testing transition()
+    if (MenuContext2.getState().getName() == "Off Menu State") {
+        // std::cout << MenuContext2.getState().getName() << std::endl;
+        std::cout << MenuContext2.transition(TurnOn).getName() << std::endl;
+        std::cout << MenuContext2.transition(InsertCoin).getName() << std::endl;
+        std::cout << MenuContext2.transition(InsertCoin).getName() << std::endl;
+        std::cout << MenuContext2.transition(HowPlay).getName() << std::endl;
+
+        // std::cout << MenuContext2.getState().handle(InsertCoin).getName() << std::endl;
+
+        // assert(MenuContext2.getState().getName() == "Home Menu State");
+        // std::cout << "transition(): Pass" << std::endl;
+    }
+    else {
+        std::cout << MenuContext2.getState().getName() << std::endl;
+    }
 
     return 0;
 }

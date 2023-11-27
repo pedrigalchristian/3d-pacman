@@ -21,32 +21,46 @@ State::State(std::string name)
 }
 
 /**
- * Adds/sets event mapping (Event is key, State is value) to state's events hash table member
- * @param event name of event key for events hash table member
- * @param state name of state value for events hash table member
+ * Adds/sets event mapping (Event is key, string name of State is value) to state's events hash table member
+ * @param event event key for events hash table member
+ * @param state state for state's name value for events hash table member
  */
 void State::setEvent(Event event, State state) 
 { 
-    (this->events)[event] = state; 
+    this->events[event] = state.getName(); 
 }
+
+
+/**
+ * Adds/sets event mapping (Event is key, string name of State is value) to state's events hash table member
+ * @param event event key for events hash table member
+ * @param stateName state's name value for events hash table member
+ */
+void State::setEvent(Event event, std::string stateName) 
+{ 
+    this->events[event] = stateName; 
+}
+
 
 /**
  * Handles the transition to the next State when a certain event happens
  * @param event name of event
- * @return next State after transition
+ * @return string of next State after transition
  */
-State State::handle(Event event) 
+std::string State::handle(Event event) 
 { 
-    try {
+    try 
+    {
         if ((this->events).find(event) == (this->events).end()) // key not found
         {
-            throw event;
+            throw 1;
         }
         return (this->events)[event];
     }
-    catch (Event errorEvent) {
-        std::cout << "Error: " << errorEvent << " DNE for " << this->name << " event." << std::endl;
-        return *this; // Since I can't return a "NULL State" object
+    catch (int error) 
+    {
+        std::cout << "Error: Invalid Event for " << this->name << std::endl;
+        return NULL;
     }
 }
 

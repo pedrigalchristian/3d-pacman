@@ -12,5 +12,5 @@ class MenuContext
         State getState();
         std::vector<State> getStates();
         void addState(State state);
-        State transition();
+        State transition(Event event);
 };
