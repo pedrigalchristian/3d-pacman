@@ -23,81 +23,28 @@ enum Event {
     StartGame
 }
 
-interface Context {
-    - state
-    - states
-    + State getState()
-    + setState()
-    + addState()
-    + transition()
+class MenuGraph {
+    - StateNode currentState;
+    - std::map<std::string, std::map<Event, StateNode>> adjacencyMap;
+    + MenuGraph();
+    + MenuGraph(StateNode initState);
+    + StateNode getCurrentState();
+    + void addEdge(StateNode key, Event event, StateNode value);
+    + void printGraph();
+    + StateNode transition(Event event);
 }
 
-class Menu {
-    - state
-    - states
-    + State getState()
-    + setState() 
-    + addState() 
-    + transition()
+class StateNode {
+    - std::string name;
+    + StateNode();
+    + StateNode(std::string name);
+    + std::string getName();
+    + void setName(std::string newName);
+    + bool operator==(const StateNode& rhs);
+    + bool operator!=(const StateNode& rhs);
 }
 
-interface State {
-    - events
-    + setEvent()
-    + setEventValue()
-    + State handle()
-}
-
-class OffMenuState {
-    - events
-    + setEvent()
-    + setEventValue()
-    + State handle()
-}
-
-class AcceptCoinState1 {
-    - events
-    + setEvent()
-    + setEventValue()
-    + State handle()
-}
-
-class AcceptCoinState2 {
-    - events
-    + setEvent()
-    + setEventValue()
-    + State handle()
-}
-
-class HomeMenuState {
-    - events
-    + setEvent()
-    + setEventValue()
-    + State handle()
-}
-
-class HowToPlayState {
-    - events
-    + setEvent()
-    + setEventValue()
-    + State handle()
-}
-
-class StartGameState {
-    - events
-    + setEvent()
-    + setEventValue()
-    + State handle()
-}
-
-Context <|-- Menu
-Menu o-- State
-State --> Event
-State <|-- OffMenuState
-State <|-- AcceptCoinState1
-State <|-- AcceptCoinState2
-State <|-- HomeMenuState
-State <|-- HowToPlayState
-State <|-- StartGameState
+StateNode <.. MenuGraph : <<depends>>
+Event <.. MenuGraph : <<depends>>
 
 @enduml
