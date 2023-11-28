@@ -1,0 +1,50 @@
+@startuml PlayerUI
+/'
+    Creation of and behavior patterns between
+    (1) menu, ()
+    (2) users,
+    (3) vehicles (see Car uml), 
+        (3.1) score (Vehicle->m_score)
+        (3.2) color (Vehicle->m_color)
+        (3.3) movement pattern (TODO this is vague)
+    (4) displays
+        (4.1) score led (digital display)
+        (4.2) menu display (LCD Display)
+    (5) sound
+        (5.1) speaker
+    (6) coin acceptor (TODO to start game)
+'/
+
+enum Event {
+    Start
+    InsertCoin
+    GoHome
+    HowPlay
+    StartGame
+}
+
+class MenuGraph {
+    - StateNode currentState;
+    - std::map<std::string, std::map<Event, StateNode>> adjacencyMap;
+    + MenuGraph();
+    + MenuGraph(StateNode initState);
+    + StateNode getCurrentState();
+    + void addEdge(StateNode key, Event event, StateNode value);
+    + void printGraph();
+    + StateNode transition(Event event);
+}
+
+class StateNode {
+    - std::string name;
+    + StateNode();
+    + StateNode(std::string name);
+    + std::string getName();
+    + void setName(std::string newName);
+    + bool operator==(const StateNode& rhs);
+    + bool operator!=(const StateNode& rhs);
+}
+
+StateNode <.. MenuGraph : <<depends>>
+Event <.. MenuGraph : <<depends>>
+
+@enduml
