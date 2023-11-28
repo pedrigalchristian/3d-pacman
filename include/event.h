@@ -2,9 +2,10 @@
 #include <StandardCplusplus.h>
 
 enum Event {
-    TurnOn,
-    InsertCoin,
-    GoHome,
-    HowPlay,
-    StartGame
+    InsertCoinEvent = 0,
+    PlayEvent = 1,
+    GoHome = 2,
+    HowPlay = 3,
+    StartGame = 4
 };
+

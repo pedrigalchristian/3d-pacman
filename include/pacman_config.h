@@ -29,4 +29,27 @@ PWM_LIMITS pwmLimits
     .ANALOG_MIN = 0,
     .ANALOG_MAX = 1023
 };
-}
+
+I2C_PINS lcdDisplay
+{
+    .SDA_PIN = 7,
+    .SCL_PIN = 5,
+    .ADDRESS = 0x27
+};
+
+JOYSTICK_PINS joyStick
+{
+    .SW_PIN = 0,
+    .X_PIN = 0,
+    .Y_PIN = 1,
+    .UP_OR_LEFT_THRES = 470,
+    .DOWN_OR_RIGHT_THRES = 550,
+};
+
+COIN_ACCEPTOR_PINS coinSlot
+{
+    .TRIGGER_PIN = 2
+};
+
+};
+

@@ -29,6 +29,7 @@ struct I2C_PINS
 {
     uint16_t SDA_PIN;
     uint16_t SCL_PIN;
+    uint16_t ADDRESS;
 };
 
 struct COIN_ACCEPTOR_PINS
@@ -47,6 +48,8 @@ struct JOYSTICK_PINS
     uint16_t SW_PIN;
     uint16_t X_PIN;
     uint16_t Y_PIN;
+    uint16_t UP_OR_LEFT_THRES;
+    uint16_t DOWN_OR_RIGHT_THRES;
 };
 
 struct MP3_PLAYER_PINS
