@@ -29,6 +29,7 @@ struct I2C_PINS
 {
     uint16_t SDA_PIN;
     uint16_t SCL_PIN;
+    uint16_t ADDRESS;
 };
 
 struct COIN_ACCEPTOR_PINS
