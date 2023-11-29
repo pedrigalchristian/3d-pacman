@@ -9,8 +9,6 @@
 #include <pacman.h>
 
 
-
-
 std::vector<Pacman*> pacmans;
 int x, y = 0;
 
