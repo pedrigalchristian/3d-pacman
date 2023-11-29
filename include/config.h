@@ -22,7 +22,7 @@ struct PWM_LIMITS
 
 struct LIGHT_PINS
 {
-    uint16_t DATA_PIN;
+    int DATA_PIN;
 };
 
 struct I2C_PINS

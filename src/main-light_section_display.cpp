@@ -19,7 +19,7 @@ namespace std // boilerplate code
 
 // Declarations
 #define DELAY_TIME 2000
-#define DATA_PIN 3 // for LED
+#define DATA_PIN 3 // for LED (pacman_config::ledDisplay.DATA_PIN is incompatible with FastLED)
 #define NUM_LEDS 5 // for LED
 StateNode insert2Coins("Insert 2 Coins"); // for UI
 MenuGraph menu(insert2Coins); // for UI
@@ -133,6 +133,7 @@ void gamePlayUI()
 void initFastLED()
 {
   FastLED.addLeds<NEOPIXEL, DATA_PIN>(leds, NUM_LEDS);
+  // FastLED.addLeds<NEOPIXEL, DATA_PIN>(leds, NUM_LEDS);
   sec = 0;
 }
 
