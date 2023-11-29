@@ -51,5 +51,7 @@ COIN_ACCEPTOR_PINS coinSlot
     .TRIGGER_PIN = 2
 };
 
+
+
 };
 
