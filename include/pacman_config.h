@@ -57,5 +57,9 @@ COIN_ACCEPTOR_PINS coinSlot
     .TRIGGER_PIN = 2
 };
 
+LIGHT_PINS ledDisplay
+{
+    .DATA_PIN = 3
+};
 };
 
