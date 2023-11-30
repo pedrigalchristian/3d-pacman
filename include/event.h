@@ -4,7 +4,7 @@
 enum Event {
     InsertCoinEvent = 0,
     PlayEvent = 1,
-    AddScore = 2,
+    ScoreEvent = 2,
     GoHome = 3,
     HowPlay = 4,
     StartGame = 5
