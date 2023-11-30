@@ -37,9 +37,30 @@ PWM_LIMITS pwmLimits
 
 I2C_PINS lcdDisplay
 {
-    .SDA_PIN = 7,
-    .SCL_PIN = 5,
+    .SDA_PIN = 0,
+    .SCL_PIN = 0,
     .ADDRESS = 0x27
+};
+
+I2C_PINS leftVerticalDistanceReader
+{
+    .SDA_PIN = 0,
+    .SCL_PIN = 0,
+    .ADDRESS = 0x20
+};
+
+I2C_PINS horizontalDistanceReader
+{
+    .SDA_PIN = 0,
+    .SCL_PIN = 0,
+    .ADDRESS = 0x22
+};
+
+I2C_PINS rightVerticalDistanceReader
+{
+    .SDA_PIN = 0,
+    .SCL_PIN = 0,
+    .ADDRESS = 0x24
 };
 
 JOYSTICK_PINS joyStick
@@ -57,9 +78,6 @@ COIN_ACCEPTOR_PINS coinSlot
     .TRIGGER_PIN = 2
 };
 
-LIGHT_PINS ledDisplay
-{
-    .DATA_PIN = 3
-};
+
 };
 

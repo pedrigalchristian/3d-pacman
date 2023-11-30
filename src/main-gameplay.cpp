@@ -12,6 +12,8 @@
 #include <state_node.h>
 #include <event.h>
 #include <sstream> // for trying to convert int to string in older c++ compiler version
+#include <Ultrasonic.h>
+#include <Adafruit_VL53L0X.h>
 
 namespace std // boilerplate code
 {
@@ -20,11 +22,25 @@ namespace std // boilerplate code
 
 // Global Declarations
 #define DELAY_TIME 2000
+#define TRIG_PIN 12
+#define ECHO_PIN 13
 #define DATA_PIN 3 // for LED (pacman_config::ledDisplay.DATA_PIN is incompatible with FastLED)
 #define NUM_LEDS 71 // for LED
+#define MAX_LEFT_SENSOR_RANGE 290
+#define MAX_RIGHT_SENSOR_RANGE 40
+#define MAX_LEFT_LED_ID 24
+#ifdef DEBUG
+    #define LOG(x, y, z) std::cout << x << y << z;
+# else 
+    #define LOG(x, y, z)
+#endif
+
+
 StateNode insert2Coins("Insert 2 Coins"); // for UI
 MenuGraph menu(insert2Coins); // for UI
 LiquidCrystal_I2C lcd = LiquidCrystal_I2C(pacman_config::lcdDisplay.ADDRESS, 20, 4); // for UI
+Ultrasonic rightSensor(TRIG_PIN, ECHO_PIN);
+Adafruit_VL53L0X leftSensor;
 CRGB leds[NUM_LEDS];// for LED
 signed short sec; // for LED
 int scoreNum;
@@ -39,14 +55,23 @@ void gamePlay();
 
 // LED display
 void initFastLED();
+void initSensors();
 void setColor(CRGB* ledsPointer, int n, CRGB color);
 void setEveryOtherColor(CRGB* ledsPointer, int n, CRGB color);
 void startLED();
+
+// Sensors
+void mapDistanceToLed();
+
+// Score Update
+int updateScore();
+
 
 void setup()
 {
     Serial.begin(115200);
     initUI();
+    initSensors();
     initFastLED();
 }
 
@@ -100,21 +125,38 @@ void initUI()
   lcd.print(currrentState.c_str());
 }
 
+void initSensors()
+{
+  leftSensor.begin();
+}
+
+
 void gamePlay()
 {
-  int x = analogRead(pacman_config::joyStick.X_PIN); // returns a value between 0 and 255?
-  int y = analogRead(pacman_config::joyStick.Y_PIN); // returns a value between 0 and 255?
-  int notClicked = digitalRead(pacman_config::joyStick.SW_PIN); // returns a value between 0 and 1?
-  int noCoin = digitalRead(pacman_config::coinSlot.TRIGGER_PIN);
+  int x = analogRead(pacman_config::joyStick.X_PIN); // returns a value between 0 and 255
+  int y = analogRead(pacman_config::joyStick.Y_PIN); // returns a value between 0 and 255
+  int notClicked = digitalRead(pacman_config::joyStick.SW_PIN); // default is 0
+  int noCoin = digitalRead(pacman_config::coinSlot.TRIGGER_PIN); // default is 0
 
   // lcd.backlight();
   // std::string currrentState = menu.getCurrentState().getName();
   // lcd.setCursor(3, 1);
   // lcd.print(currrentState.c_str());
 
-  std::cout << "noCoin: " << noCoin << std::endl;
+  std::cout <<  "noCoin: " << noCoin << std::endl;
 
-  if (!notClicked && menu.getCurrentState().getName() == "Press to Start!")
+ if (!noCoin && (menu.getCurrentState().getName() == "Insert 2 Coins" || menu.getCurrentState().getName() == "Insert 1 Coin"))
+  {
+    std::cout << "Coin detected" << std::endl;
+    menu.transition(InsertCoinEvent);
+    delay(DELAY_TIME);
+    lcd.clear();
+    std::string currrentState = menu.getCurrentState().getName();
+    lcd.setCursor(3, 1);
+    lcd.print(currrentState.c_str());
+  }
+
+  if (!notClicked && menu.getCurrentState().getName() == "Press to Start!") // If clicked 
   {
     std::cout << "Starting gameplay" << std::endl;
     menu.transition(PlayEvent);
@@ -125,21 +167,20 @@ void gamePlay()
     lcd.print(currrentState.c_str());
   }
 
-  if (!noCoin && (menu.getCurrentState().getName() == "Insert 2 Coins" || menu.getCurrentState().getName() == "Insert 1 Coin"))
-  {
-    std::cout << "Coin detected" << std::endl;
-    menu.transition(InsertCoinEvent);
-    delay(DELAY_TIME);
-    delay(DELAY_TIME);
-    lcd.clear();
-    std::string currrentState = menu.getCurrentState().getName();
-    lcd.setCursor(3, 1);
-    lcd.print(currrentState.c_str());
-  }
+ 
 
   if (!notClicked && menu.getCurrentState().getName().at(0) == 'S')
   {
-    scoreNum += 1;
+    
+    /*
+    mapDistanceToLed();
+    
+    lcd.setCursor(3,1);
+    lcd.print(F("Score: "));
+    lcd.setCursor(10,1);
+    lcd.print(scoreNum);
+    */
+    
     // std::stringstream ss;
     // ss << scoreNum;
     // std::string scoreNumStr = ss.str();
@@ -214,4 +255,38 @@ void startLED()
 //////////////////////////////////////////////////////////////////////
 
 
+void mapDistanceToLed()
+{
+  // For left sensor
+  int ledOfInterestLeft = (int)Arduino_h::map(leftSensor.readRange(), 0, MAX_LEFT_SENSOR_RANGE, 0, MAX_LEFT_LED_ID);
+  leds[ledOfInterestLeft] = CRGB::White;
 
+  if ( ledOfInterestLeft == MAX_LEFT_LED_ID / 2 )
+  {
+    // Turn on horizontal lights on the left
+    for (int i = 25; i < 36;  i++)
+    {
+      leds[i] = CRGB::White;
+    }
+  }
+  
+  int rightSesnor = rightSensor.read() > MAX_RIGHT_SENSOR_RANGE ? MAX_RIGHT_SENSOR_RANGE : rightSensor.read();
+  int ledOfInterestRight = (int)Arduino_h::map(rightSensor.read(), 0, MAX_RIGHT_SENSOR_RANGE, NUM_LEDS, NUM_LEDS / 2);
+  if ( ledOfInterestRight == 58 )
+  {
+    for (int i = 36; i < 45; i++)
+    {
+      leds[i] = CRGB::White;
+    }
+  }
+
+}
+
+int updateScore()
+{
+  for ( auto i : leds )
+  {
+    if (i == CRGB::White) scoreNum++;
+  }
+  return scoreNum;
+}
