@@ -1,0 +1,11 @@
+Steps to Create New Src Code Files:
+
+1. Create any file under this naming convention: main-<anything>.cpp (Example: src/main-menu_display.cpp).
+
+2. In platformio.ini, append [env:<anything>] (Example: [env:menu_display]). The .ini file should re-load and be successful.
+
+3. Run the commands:
+    To just build: pio run -e <anything> (Example: pio run -e menu_display)
+    To build + upload to the Arduino: pio run -t upload -e <anything> (Example: pio run -t upload -e menu_display)
+    To build + upload + monitor anything Serial/cout-related to the Arduino: pio run -t upload -t monitor -e <anything> (Example: pio run -t upload -t monitor -e menu_display)
+    To clean: pio run -t fullclean -e <anything> (Example: pio run -t fullclean -e menu_display)
