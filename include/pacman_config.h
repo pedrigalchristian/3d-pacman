@@ -1,4 +1,5 @@
 // pacman_config.h
+#pragma once
 #include <config.h>
 
 
@@ -6,20 +7,24 @@ namespace pacman_config
 {
 PLAYER_PINS playerOne
 {
-    .SPEED_PIN = 1,
-    .DIRECTION_PIN = 2,
-    .PWM_PIN = 3,
-    .INA_PIN = 4,
-    .INB_PIN = 5
+    .IN1_A_PIN = 26,
+    .IN2_A_PIN = 25,
+    .PWM_A_PIN = 33,
+    .IN1_B_PIN = 14,
+    .IN2_B_PIN = 12,
+    .PWM_B_PIN = 13,
+    .STANDBY_PIN = 27
 };
 
 PLAYER_PINS playerTwo
 {
-    .SPEED_PIN = 1,
-    .DIRECTION_PIN = 2,
-    .PWM_PIN = 3,
-    .INA_PIN = 4,
-    .INB_PIN = 5
+    .IN1_A_PIN = 26,
+    .IN2_A_PIN = 25,
+    .PWM_A_PIN = 33,
+    .IN1_B_PIN = 14,
+    .IN2_B_PIN = 12,
+    .PWM_B_PIN = 13,
+    .STANDBY_PIN = 27
 };
 
 PWM_LIMITS pwmLimits
@@ -42,8 +47,9 @@ JOYSTICK_PINS joyStick
     .SW_PIN = 0,
     .X_PIN = 0,
     .Y_PIN = 1,
-    .UP_OR_LEFT_THRES = 470,
-    .DOWN_OR_RIGHT_THRES = 550,
+    .UP_OR_RIGHT_THRES = 550,
+    .DOWN_OR_LEFT_THRES = 470,
+    .FLOOR_VAL = 70
 };
 
 COIN_ACCEPTOR_PINS coinSlot

@@ -5,19 +5,22 @@
 
 struct PLAYER_PINS
 {
-    uint16_t SPEED_PIN;
-    uint16_t DIRECTION_PIN;
-    uint16_t PWM_PIN;
-    uint16_t INA_PIN;
-    uint16_t INB_PIN;
+    uint16_t IN1_A_PIN;
+    uint16_t IN2_A_PIN;
+    uint16_t PWM_A_PIN;
+    uint16_t IN1_B_PIN;
+    uint16_t IN2_B_PIN;
+    uint16_t PWM_B_PIN;
+    uint16_t STANDBY_PIN;
+
 };
 
 struct PWM_LIMITS
 {
-    int16_t PWM_MIN;
-    int16_t PWM_MAX;
-    int16_t ANALOG_MIN;
-    int16_t ANALOG_MAX;
+    float PWM_MIN;
+    float PWM_MAX;
+    float ANALOG_MIN;
+    float ANALOG_MAX;
 };
 
 struct LIGHT_PINS
@@ -48,8 +51,9 @@ struct JOYSTICK_PINS
     uint16_t SW_PIN;
     uint16_t X_PIN;
     uint16_t Y_PIN;
-    uint16_t UP_OR_LEFT_THRES;
-    uint16_t DOWN_OR_RIGHT_THRES;
+    uint16_t UP_OR_RIGHT_THRES;
+    uint16_t DOWN_OR_LEFT_THRES;
+    uint16_t FLOOR_VAL;
 };
 
 struct MP3_PLAYER_PINS
@@ -105,4 +109,6 @@ struct TERTIARY_CONTROLLER
     uint16_t SECONDARY_CONTROLLER_PIN_TX;
     uint16_t SECONDARY_CONTROLLER_PIN_RX;
 };
+
+enum DIRECTION : uint16_t { FORWARD = 1, REVERSE = 0 };
 
