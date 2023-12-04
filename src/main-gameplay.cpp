@@ -100,6 +100,10 @@ void loop()
     mapDistanceToLed();
     updateScore();
     currTime = (second() - prevTime) % 60;
+    if ( currTime >= 60 ){
+      currTime = GAME_TIME;
+    }
+    
 
     startLED(currTime);
     
@@ -213,6 +217,16 @@ void gamePlay()
   {
     
     setColor(leds, NUM_LEDS, CRGB::Black);
+
+    for ( int i = 0; i < NUM_LEDS ; i++)
+    {
+      if (isTrampledOver[i])
+      {
+        leds[i] = CRGB::Red;
+      }
+    }
+    FastLED.show();
+
     delay(DELAY_TIME * 3);
     lcd.clear();
     lcd.setCursor(3,1);
@@ -223,8 +237,7 @@ void gamePlay()
     lcd.setCursor(1, 3); 
     lcd.print(F("Resetting Game..."));
 
-    // menu.transition(ResetGame);
-    stateIndex = Insert2CoinsIndex;
+    //menu.transition(ResetGame);
     lcd.clear();
 
     lcd.backlight();
@@ -234,6 +247,7 @@ void gamePlay()
     initFastLED();
     scoreNum = 0;
     currTime = 0;
+    stateIndex = Insert2CoinsIndex;
     
     // std::stringstream ss;
     // ss << scoreNum;
