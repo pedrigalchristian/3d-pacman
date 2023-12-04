@@ -7,6 +7,7 @@ enum Event {
     ScoreEvent = 2,
     GoHome = 3,
     HowPlay = 4,
-    StartGame = 5
+    StartGame = 5,
+    ResetGame = 6
 };
 
