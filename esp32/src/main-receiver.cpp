@@ -1,37 +1,57 @@
 #include <Arduino.h>
+#include <vector>
 #include <esp_now.h>
 #include <WiFi.h>
 
-//Structure example to receive data
-//Must match the sender structure
+#include <pacman_config.h>
+#include <pacman.h>
+
+
+// Structure example to receive data
+// Must match the sender structure
 typedef struct test_struct {
   int x;
   int y;
 } test_struct;
 
-//Create a struct_message called myData
-test_struct myData;
+// Create a struct_message called message
+test_struct message;
 
-//callback function that will be executed when data is received
+// List of pacmans
+std::vector<Pacman*> pacmans;
+
+// callback function that will be executed when data is received
 void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
-  memcpy(&myData, incomingData, sizeof(myData));
-  Serial.print("Bytes received: ");
-  Serial.println(len);
-  Serial.print("x: ");
-  Serial.println(myData.x);
-  Serial.print("y: ");
-  Serial.println(myData.y);
-  Serial.println();
+  memcpy(&message, incomingData, sizeof(message));
+  //Serial.print("Bytes received: ");
+  //Serial.println(len);
+  Serial.print("X: ");
+  Serial.print(message.x);
+  Serial.print("\t");
+  Serial.print("Y: ");
+  Serial.println(message.y);
+  pacmans[0]->move2(message.x, message.y);
 }
  
 void setup() {
-  //Initialize Serial Monitor
+  
+  // Initialize Serial Monitor
   Serial.begin(115200);
   
-  //Set device as a Wi-Fi Station
+  // Add vehicle
+  pacmans.push_back(new Pacman(pacman_config::playerOne.IN1_A_PIN,
+                              pacman_config::playerOne.IN2_A_PIN,
+                              pacman_config::playerOne.PWM_A_PIN,
+                              pacman_config::playerOne.IN1_B_PIN,
+                              pacman_config::playerOne.IN2_B_PIN,
+                              pacman_config::playerOne.PWM_B_PIN,
+                              pacman_config::playerOne.STANDBY_PIN
+                            ));
+
+  // Set device as a Wi-Fi Station
   WiFi.mode(WIFI_STA);
 
-  //Init ESP-NOW
+  // Init ESP-NOW
   if (esp_now_init() != ESP_OK) {
     Serial.println("Error initializing ESP-NOW");
     return;

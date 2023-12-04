@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <iostream>
 #include <vector>
+#include <TimeLib.h>
 
 #include <pacman_config.h>
 
@@ -8,7 +9,21 @@
 //include libraries here
 #include <pacman.h>
 
+#define X_PIN 35
+#define Y_PIN 34
 
+#define print(str, var, dlim) \
+    Serial.print(str); \
+    Serial.print(var); \
+    Serial.print(dlim)
+
+int sec = second();
+int pollTime = 0;
+int diff = 2;
+int speed = 800;
+enum direction : int { forward = 1, reverse = 0};
+direction d =  forward;
+direction prevd;
 std::vector<Pacman*> pacmans;
 int x, y = 0;
 
@@ -23,45 +38,40 @@ void setup()
                                  pacman_config::playerOne.PWM_B_PIN,
                                  pacman_config::playerOne.STANDBY_PIN
                                 ));
+
+    Arduino_h::pinMode(X_PIN, INPUT_PULLUP);
+    Arduino_h::pinMode(Y_PIN, INPUT_PULLUP);
+
 };
 
 void loop()
 {
-    for (int i = pacman_config::pwmLimits.ANALOG_MIN/2; i < pacman_config::pwmLimits.ANALOG_MAX; i++)
+    //x = Arduino_h::analogRead(X_PIN);
+    //y = Arduino_h::analogRead(Y_PIN);
+//
+    //print("x :", x, "\t");
+    //print("y :", y, "\t");
+   //
+    //print("mapped x :", x, "\t");
+    //print("mapped y :", y, "\n");
+    ////std::cout << "y: " << y << "\n";
+
+    if (second() - pollTime >= diff)
     {
-        x = i;
-        pacmans[0]->move(i, 0);
-        std::cout << "Direction: :" << pacmans[0]->getDirection() << "\t";
-        std::cout << "speedA: :" << pacmans[0]->getSpeedA() << "\t";
-        std::cout << "inAOne: :" << pacmans[0]->getinAOneValue() << "\t";
-        std::cout << "inATwo: :" << pacmans[0]->getinATwoValue() << "\t";
-        std::cout << "speedB: :" << pacmans[0]->getSpeedB() << "\t";
-        std::cout << "inBOne: :" << pacmans[0]->getinBOneValue() << "\t";
-        std::cout << "inBTwo: :" << pacmans[0]->getinBTwoValue() << "\t";
+        print("speed: ", d*speed, "\n");
+        pacmans[0]->move(0, d*speed);
+        switch (d)
+        {
+            case  forward:
+                d = reverse;
+                break;
+            case reverse:
+                d =  forward;
+                break;
+        }
+        pollTime = second();
 
-        Arduino_h::delay(10);
-        std::cout << "x: " << x << std::endl; 
-
-        
-    }   
-
-    for (int i = pacman_config::pwmLimits.ANALOG_MIN; i > pacman_config::pwmLimits.ANALOG_MAX/2; i--)
-    {
-        x = i;
-        pacmans[0]->move(i, 0);
-        std::cout << "Direction: :" << pacmans[0]->getDirection() << "\t";
-        std::cout << "speedA: :" << pacmans[0]->getSpeedA() << "\t";
-        std::cout << "inAOne: :" << pacmans[0]->getinAOneValue() << "\t";
-        std::cout << "inATwo: :" << pacmans[0]->getinATwoValue() << "\t";
-        std::cout << "speedB: :" << pacmans[0]->getSpeedB() << "\t";
-        std::cout << "inBOne: :" << pacmans[0]->getinBOneValue() << "\t";
-        std::cout << "inBTwo: :" << pacmans[0]->getinBTwoValue() << "\t";
-
-
-        Arduino_h::delay(10);
-        std::cout << "x: " << x << std::endl; 
-    }   
-
-
+    }
+    
 
 };

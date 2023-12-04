@@ -86,6 +86,23 @@ class Pacman
             return this->m_dir;
         }
 
+        void turnRight()
+        {
+            digitalWrite(this->m_inAOnePin, LOW);
+            digitalWrite(this->m_inATwoPin, HIGH);
+            digitalWrite(this->m_inBOnePin, HIGH);
+            digitalWrite(this->m_inBTwoPin, LOW);
+
+        }
+
+        void turnLeft()
+        {
+            digitalWrite(this->m_inAOnePin, HIGH);
+            digitalWrite(this->m_inATwoPin, LOW);
+            digitalWrite(this->m_inBOnePin, LOW);
+            digitalWrite(this->m_inBTwoPin, HIGH);
+        }
+
         /**  
         * 5 Scenarios
         * -Y => drive backwards ==> decrease both speedA and speedB equally
@@ -111,7 +128,7 @@ class Pacman
             {
                 y = pacman_config::pwmLimits.ANALOG_MAX;
             }
-            else if ( x < pacman_config::pwmLimits.ANALOG_MIN )
+            else if ( y < pacman_config::pwmLimits.ANALOG_MIN )
             {
                 y = pacman_config::pwmLimits.ANALOG_MIN;
             }
@@ -183,6 +200,71 @@ class Pacman
             Arduino_h::analogWrite(this->m_pwmBPin, this->m_speedB);
 
         }  
+        void move2(int x, int y)
+        {
+            x = (float)x;
+            if ( x > pacman_config::pwmLimits.ANALOG_MAX )
+            {
+                x = pacman_config::pwmLimits.ANALOG_MAX;
+            }
+            else if (x < pacman_config::pwmLimits.ANALOG_MIN)
+            {
+                x = pacman_config::pwmLimits.ANALOG_MIN;
+            }
+
+            y = (float)y;
+            if ( y > pacman_config::pwmLimits.ANALOG_MAX )
+            {
+                y = pacman_config::pwmLimits.ANALOG_MAX;
+            }
+            else if ( y < pacman_config::pwmLimits.ANALOG_MIN )
+            {
+                y = pacman_config::pwmLimits.ANALOG_MIN;
+            } 
+
+            // Joystick facing forward
+            if ( x < pacman_config::joyStick.FLOOR_VAL )
+            {
+                
+                m_speedA = pacman_config::pwmLimits.PWM_MAX * 3 / 4;
+                m_speedB = pacman_config::pwmLimits.PWM_MAX * 3 / 4;
+                moveForward();
+            }
+            else if ( x > ( pacman_config::pwmLimits.ANALOG_MAX - pacman_config::joyStick.FLOOR_VAL) )
+            {
+                if ( y > ( pacman_config::pwmLimits.ANALOG_MAX - pacman_config::joyStick.FLOOR_VAL) )
+                {
+                    turnRight();
+                    m_speedA = pacman_config::pwmLimits.PWM_MAX * 2 / 3;
+                    m_speedB = pacman_config::pwmLimits.PWM_MAX * 2 / 3;
+                }
+                else
+                {
+                    moveBackward();
+                    m_speedA = pacman_config::pwmLimits.PWM_MAX * 3 / 4;
+                    m_speedB = pacman_config::pwmLimits.PWM_MAX * 3 / 4;
+                }
+
+            }
+            if ( x < pacman_config::joyStick.DOWN_OR_LEFT_THRES && x > pacman_config::joyStick.UP_OR_RIGHT_THRES)
+            {
+                if ( y  < pacman_config::joyStick.UP_OR_RIGHT_THRES )
+                {
+                    turnLeft();
+                    m_speedA = pacman_config::pwmLimits.PWM_MAX * 2 / 3;
+                    m_speedB = pacman_config::pwmLimits.PWM_MAX * 2 / 3;
+                }
+                else
+                {
+                    m_speedA = 0;
+                    m_speedB = 0;
+                }
+            }
+
+            Arduino_h::analogWrite(m_pwmAPin, m_speedA);
+            Arduino_h::analogWrite(m_pwmBPin, m_speedB);
+
+        }
 
 };
 
