@@ -2,15 +2,16 @@
 #include <StandardCplusplus.h>
 
 #include <pacman_config.h> // contains all config variables
-#include <menu_graph.h>
-#include <state_node.h>
-#include <event.h>
+// #include <menu_graph.h>
+// #include <state_node.h>
+// #include <event.h>
+#include <string>
 
 #include  <LiquidCrystal_I2C.h> // LCD Display external library
 #include <FastLED.h>
 #include <Ultrasonic.h>
 #include <TimeLib.h>
-//#include <VL53L0X.h>
+#include <VL53L0X.h>
 
 
 // Global Declarations
@@ -25,7 +26,7 @@
 #define MAX_LEFT_LED_ID 24
 #define X_PIN_OUT 10
 #define Y_PIN_OUT 11
-#define GAME_TIME 35
+#define GAME_TIME 45
 
 //#define printOut(str, var, dlim) \
 //    Serial.print(str); \
@@ -33,13 +34,31 @@
 //    Serial.print(dlim)
 
 
-StateNode insert2Coins("Insert 2 Coins"); // for UI
-MenuGraph menu(insert2Coins); // for UI
+// StateNode insert2Coins("Insert 2 Coins"); // for UI
+// MenuGraph menu(insert2Coins); // for UI
+enum StateIndex
+{
+  Insert2CoinsIndex = 0,
+  Insert1CoinIndex = 1,
+  PressToStartIndex = 2,
+  ScoreIndex = 4,
+  ResetIndex = 5
+};
+
+std::string stateNames[] = 
+{
+  "Insert 2 Coins",
+  "Insert 1 Coin",
+  "Press to Start!",
+  "Score"
+};
+int stateIndex = 0;
+
 LiquidCrystal_I2C lcd = LiquidCrystal_I2C(pacman_config::lcdDisplay.ADDRESS, 20, 4); // for UI
 Ultrasonic rightSensor(TRIG_PIN, ECHO_PIN);
 CRGB leds[NUM_LEDS];// for LED
 bool isTrampledOver[NUM_LEDS];
-//VL53L0X* leftSensor = new VL53L0X();
+VL53L0X* leftSensor = new VL53L0X();
 uint8_t scoreNum;
 uint8_t prevScoreNum;
 uint8_t currTime = 0;
@@ -75,12 +94,12 @@ void loop()
 {
 
   gamePlay();
-  if (menu.getCurrentState().getName() == "Score: ") // If current state name is "SCORE : <scoreNum>"
+  if (stateIndex == ScoreIndex)// (menu.getCurrentState().getName() == "Score: ") // If current state name is "SCORE : <scoreNum>"
   { 
     
     mapDistanceToLed();
     updateScore();
-    currTime = second() - prevTime;
+    currTime = (second() - prevTime) % 60;
 
     startLED(currTime);
     
@@ -109,14 +128,14 @@ void initUI()
   pinMode(pacman_config::joyStick.SW_PIN, INPUT);
   pinMode(pacman_config::coinSlot.TRIGGER_PIN, INPUT);
 
-  StateNode insert1Coin("Insert 1 Coin");
-  StateNode startGame("Press to Start!");
-  StateNode score("Score: ");
+  // StateNode insert1Coin("Insert 1 Coin");
+  // StateNode startGame("Press to Start!");
+  // StateNode score("Score: ");
 
-  menu.addEdge(insert2Coins, InsertCoinEvent, insert1Coin);
-  menu.addEdge(insert1Coin, InsertCoinEvent, startGame);
-  menu.addEdge(startGame, PlayEvent, score);
-  menu.addEdge(score, ResetGame, insert2Coins);
+  // menu.addEdge(insert2Coins, InsertCoinEvent, insert1Coin);
+  // menu.addEdge(insert1Coin, InsertCoinEvent, startGame);
+  // menu.addEdge(startGame, PlayEvent, score);
+  // menu.addEdge(score, ResetGame, insert2Coins);
 
   scoreNum = 0;
 
@@ -124,9 +143,9 @@ void initUI()
   lcd.clear();
 
   lcd.backlight();
-  std::string currrentState = menu.getCurrentState().getName();
+  // std::string currrentState = menu.getCurrentState().getName();
   lcd.setCursor(3, 1);
-  lcd.print(currrentState.c_str());
+  lcd.print(stateNames[Insert2CoinsIndex].c_str());
 }
 
 void initSensors()
@@ -134,13 +153,13 @@ void initSensors()
   
   (SENSOR_XSHUT_PIN, OUTPUT);
   digitalWrite(SENSOR_XSHUT_PIN, HIGH);
-  // leftSensor->setTimeout(500);
-  // while (!leftSensor->init())
-  // {
-  //     Serial.println("Failed to detect and initialize sensor!");
-  //     delay(2000);
-  // }
-  // leftSensor->startContinuous();
+  leftSensor->setTimeout(500);
+  while (!leftSensor->init())
+  {
+      Serial.println("Failed to detect and initialize sensor!");
+      delay(2000);
+  }
+  leftSensor->startContinuous();
 }
 
 
@@ -157,29 +176,32 @@ void gamePlay()
   //Serial.println(noCoin);
   // std::cout <<  "noCoin: " << noCoin << std::endl;
 
- if (!noCoin && (menu.getCurrentState().getName() == "Insert 2 Coins"))
+ if (!noCoin &&  stateIndex == Insert2CoinsIndex)// (!noCoin && menu.getCurrentState().getName() == "Insert 2 Coins"))
   {
     //::cout << "Coin detected" << std::endl;
-    menu.transition(InsertCoinEvent);
+    // menu.transition(InsertCoinEvent);
+    stateIndex = Insert1CoinIndex;
     delay(DELAY_TIME);
     lcd.clear();
     lcd.setCursor(3, 1);
     lcd.print("Insert 1 Coin");
   }
-   if (!noCoin && (menu.getCurrentState().getName() == "Insert 1 Coin"))
+   if (!noCoin && stateIndex == Insert1CoinIndex) // (!noCoin && menu.getCurrentState().getName() == "Insert 1 Coin"))
   {
     //::cout << "Coin detected" << std::endl;
-    menu.transition(InsertCoinEvent);
+    // menu.transition(InsertCoinEvent);
+    stateIndex = PressToStartIndex;
     delay(DELAY_TIME);
     lcd.clear();
     lcd.setCursor(3, 1);
     lcd.print("Press to Start!");
   }
 
-  if (!notClicked && menu.getCurrentState().getName() == "Press to Start!") // If clicked 
+  if (!notClicked && stateIndex == PressToStartIndex)// (!notClicked && menu.getCurrentState().getName() == "Press to Start!") // If clicked 
   {
     // std::cout << "Starting gameplay" << std::endl;
-    menu.transition(PlayEvent);
+    // menu.transition(PlayEvent);
+    stateIndex = ScoreIndex;
     delay(DELAY_TIME);
     lcd.clear();
     lcd.setCursor(3, 1);
@@ -187,7 +209,7 @@ void gamePlay()
     prevTime = second();
   }
 
-  if (menu.getCurrentState().getName() == "Score: " && currTime == 30)
+  if (stateIndex == ScoreIndex && currTime == GAME_TIME)// (menu.getCurrentState().getName() == "Score: " && currTime == 30)
   {
     
     setColor(leds, NUM_LEDS, CRGB::Black);
@@ -201,7 +223,8 @@ void gamePlay()
     lcd.setCursor(1, 3); 
     lcd.print(F("Resetting Game..."));
 
-    menu.transition(ResetGame);
+    // menu.transition(ResetGame);
+    stateIndex = Insert2CoinsIndex;
     lcd.clear();
 
     lcd.backlight();
@@ -300,18 +323,18 @@ void mapDistanceToLed()
 {
   
   // For left sensor
-  // uint8_t ledOfInterestLeft = (int)Arduino_h::map(leftSensor->readRangeContinuousMillimeters(), 0, MAX_LEFT_SENSOR_RANGE, 0, MAX_LEFT_LED_ID);
-  // leds[ledOfInterestLeft] = CRGB::Green;
-  // isTrampledOver[ledOfInterestLeft] = true;
-// 
-  // if ( ledOfInterestLeft == MAX_LEFT_LED_ID / 2 )
-  // {
-  //   // Turn on horizontal lights on the left
-  //   for (int i = 25; i < 36;  i++)
-  //   {
-  //     leds[i] = CRGB::Green;
-  //   }
-  // }
+ uint8_t ledOfInterestLeft = (int)Arduino_h::map(leftSensor->readRangeContinuousMillimeters(), 0, MAX_LEFT_SENSOR_RANGE, 0, MAX_LEFT_LED_ID);
+ leds[ledOfInterestLeft] = CRGB::Green;
+ isTrampledOver[ledOfInterestLeft] = true;
+
+ if ( ledOfInterestLeft == MAX_LEFT_LED_ID / 2 )
+ {
+   // Turn on horizontal lights on the left
+   for (int i = 25; i < 36;  i++)
+   {
+     leds[i] = CRGB::Green;
+   }
+ }
 
   
   uint8_t rightSesnorReading = rightSensor.read() > MAX_RIGHT_SENSOR_RANGE ? MAX_RIGHT_SENSOR_RANGE : rightSensor.read();
