@@ -23,11 +23,6 @@ struct PWM_LIMITS
     float ANALOG_MAX;
 };
 
-struct LIGHT_PINS
-{
-    int DATA_PIN;
-};
-
 struct I2C_PINS
 {
     uint16_t SDA_PIN;
@@ -110,5 +105,25 @@ struct TERTIARY_CONTROLLER
     uint16_t SECONDARY_CONTROLLER_PIN_RX;
 };
 
-enum DIRECTION : uint16_t { FORWARD = 1, REVERSE = 0 };
 
+struct ULTRASONIC_SENSOR
+{
+    uint16_t ECHO_PIN;
+    uint16_t TRIG_PIN;
+    uint16_t MAX_SENSOR_RANGE;
+};
+
+struct TOF_SENSOR
+{
+    uint16_t MAX_SENSOR_RANGE;
+    uint16_t SENSOR_XSHUT_PIN;
+    uint16_t TIMEOUT;
+};
+
+struct LED_ARRAY
+{
+    const uint16_t NUM_LEDS;
+    const uint16_t DATA_PIN;
+};
+
+enum DIRECTION : uint16_t { FORWARD = 1, REVERSE = 0 };

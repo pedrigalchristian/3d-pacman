@@ -1,41 +1,89 @@
-#include <Arduino.h> // boilerplate include files
-#include <StandardCplusplus.h>
+/**
+ * @file
+ * @brief 3D Pacman Gameplay using Distance Sensors and LED Arrays
+ *
+ * State-Machine-oriented file containing behaviors between LED Array,
+ * distance sensor objects, LCD display.
+ * 
+ * Software objects include a timer (based on the polling method), score, 
+ * states, and boolean array of trampledOver leds.
+ * 
+ * HOW TO PLAY:
+ * 1. Insert 2 Coins
+ * 2. Press Joystick to Start Game
+ * 3. Drive "Pacman" Car object around Map to turn all Leds to Green within time limit.
+ * 4. Timer ends, score is posted, and game resets.
+ *
+ * @author Christian Pedrigal
+ * @date   December 3, 2023
+ */
 
-#include <pacman_config.h> // contains all config variables
-// #include <menu_graph.h>
-// #include <state_node.h>
-// #include <event.h>
+#include <Arduino.h>
+#include <StandardCplusplus.h>
 #include <string>
 
-#include  <LiquidCrystal_I2C.h> // LCD Display external library
+#include  <LiquidCrystal_I2C.h>
 #include <FastLED.h>
 #include <Ultrasonic.h>
 #include <TimeLib.h>
 #include <VL53L0X.h>
 
+#include <pacman_config.h>
 
-// Global Declarations
-#define DELAY_TIME 2000
-#define TRIG_PIN 12
-#define ECHO_PIN 13
-#define DATA_PIN 3 // for LED (pacman_config::ledDisplay.DATA_PIN is incompatible with FastLED)
-#define NUM_LEDS 71 // for LED
-#define SENSOR_XSHUT_PIN 5
-#define MAX_LEFT_SENSOR_RANGE 235 // 270
-#define MAX_RIGHT_SENSOR_RANGE 40
-#define MAX_LEFT_LED_ID 24
-#define X_PIN_OUT 10
-#define Y_PIN_OUT 11
-#define GAME_TIME 45
+#define printOut(str, var, dlim) \
+    Serial.print(str); \
+    Serial.print(var); \
+    Serial.print(dlim)
 
-//#define printOut(str, var, dlim) \
-//    Serial.print(str); \
-//    Serial.print(var); \
-//    Serial.print(dlim)
+/**
+* @brief LCD Object of 20x4 display
+*/
+LiquidCrystal_I2C lcd = LiquidCrystal_I2C(pacman_config::lcdDisplay.ADDRESS, 20, 4);
 
+/**
+* @brief HC-204 Sensor
+*/
+Ultrasonic rightSensor(pacman_config::ultrasonicSensor.TRIG_PIN,
+                       pacman_config::ultrasonicSensor.ECHO_PIN);
 
-// StateNode insert2Coins("Insert 2 Coins"); // for UI
-// MenuGraph menu(insert2Coins); // for UI
+/**
+* @brief Led Array of type CRGB
+*/
+CRGB leds[NUM_LEDS];
+
+/**
+* @brief Boolean array that corresponds to leds object
+*/
+bool isTrampledOver[NUM_LEDS];
+
+/**
+* @brief VL53L0X Time-of-Flight sensor
+*/
+VL53L0X* leftSensor = new VL53L0X();
+
+/**
+* @brief score
+*/
+uint8_t scoreNum;
+
+/**
+* @brief current state
+*/
+int stateIndex = 0;
+
+/**
+* @brief current time 
+*/
+uint8_t currTime = 0;
+
+/**
+* @brief starting time 
+*/
+uint8_t startTime = 0;
+
+/**
+* @brief state indexed by integers
+*/
 enum StateIndex
 {
   Insert2CoinsIndex = 0,
@@ -45,6 +93,9 @@ enum StateIndex
   ResetIndex = 5
 };
 
+/**
+* @brief Strings associate with State
+*/
 std::string stateNames[] = 
 {
   "Insert 2 Coins",
@@ -52,219 +103,206 @@ std::string stateNames[] =
   "Press to Start!",
   "Score"
 };
-int stateIndex = 0;
 
-LiquidCrystal_I2C lcd = LiquidCrystal_I2C(pacman_config::lcdDisplay.ADDRESS, 20, 4); // for UI
-Ultrasonic rightSensor(TRIG_PIN, ECHO_PIN);
-CRGB leds[NUM_LEDS];// for LED
-bool isTrampledOver[NUM_LEDS];
-VL53L0X* leftSensor = new VL53L0X();
-uint8_t scoreNum;
-uint8_t prevScoreNum;
-uint8_t currTime = 0;
-uint8_t prevTime = 0;
-
-// Player UI display
 void initUI();
 void gamePlay();
-
-// LED display
 void initFastLED();
 void setColor(CRGB* ledsPointer, int n, CRGB color);
 void setEveryOtherColor(CRGB* ledsPointer, int n, CRGB color);
 void startLED(int sec);
-
-// Sensors
 void mapDistanceToLed();
-
-// Score Update
 int updateScore();
 void initSensors();
 
+/**
+* @brief Setup
+*/
 void setup()
 {
     Serial.begin(115200);
     Wire.begin();
+
+      
+    pinMode(pacman_config::joyStick.SW_PIN, INPUT);
+    pinMode(pacman_config::coinSlot.TRIGGER_PIN, INPUT);
+
+    scoreNum = 0;
+
     initUI();
     initSensors();
     initFastLED();
 }
 
+/**
+* @brief Main loop
+*/
 void loop()
 {
-
   gamePlay();
-  if (stateIndex == ScoreIndex)// (menu.getCurrentState().getName() == "Score: ") // If current state name is "SCORE : <scoreNum>"
+
+  if ( stateIndex == ScoreIndex )
   { 
     
     mapDistanceToLed();
     updateScore();
-    currTime = (second() - prevTime) % 60;
-    if ( currTime >= 60 ){
-      currTime = GAME_TIME;
+
+    // Polling method: updates second without blocking rest of program
+    currTime = (second() - startTime) % 60;
+    if ( currTime - startTime >= 60 ){
+      currTime = pacman_config::GAME_TIME;
     }
     
-
+    // Starts LED timer countdown
     startLED(currTime);
     
-    
-    
-    // std::cout << "Score: " << scoreNum << std::endl;
+    // Writes score on row = 1, col = 3
     lcd.setCursor(3,1);
     lcd.print(F("Score: "));
+    // Writes score dynamically on row = 1, col = 10
     lcd.setCursor(10, 1);
     lcd.print(scoreNum);
 
+    // Writes time on row = 3, col = 3
     lcd.setCursor(3, 3);
     lcd.print("Time Left: ");
+    // Writes time dynamically on row = 3, col = 14
     lcd.setCursor(14, 3);
     lcd.print("    ");
     lcd.setCursor(14, 3);
-    lcd.print((uint8_t)(GAME_TIME - currTime));
-    
+    lcd.print((uint8_t)(pacman_config::GAME_TIME - currTime));
   }
 
 }
 
-
+/**
+* @brief Initialize LCD display
+*/
 void initUI()
 {
-  pinMode(pacman_config::joyStick.SW_PIN, INPUT);
-  pinMode(pacman_config::coinSlot.TRIGGER_PIN, INPUT);
-
-  // StateNode insert1Coin("Insert 1 Coin");
-  // StateNode startGame("Press to Start!");
-  // StateNode score("Score: ");
-
-  // menu.addEdge(insert2Coins, InsertCoinEvent, insert1Coin);
-  // menu.addEdge(insert1Coin, InsertCoinEvent, startGame);
-  // menu.addEdge(startGame, PlayEvent, score);
-  // menu.addEdge(score, ResetGame, insert2Coins);
-
-  scoreNum = 0;
-
   lcd.init();
-  lcd.clear();
 
+  // Reset display
+  lcd.clear();
   lcd.backlight();
-  // std::string currrentState = menu.getCurrentState().getName();
   lcd.setCursor(3, 1);
+
+  // Print "Insert 2 Coins"
   lcd.print(stateNames[Insert2CoinsIndex].c_str());
 }
 
+/**
+* @brief Initialize sensor ojects
+*/
 void initSensors()
 {
+  // Initialize and write XSHUT Pin to HIGH
+  Arduino_h::pinMode(pacman_config::tofSensor.SENSOR_XSHUT_PIN, OUTPUT);
+  Arduino_h::digitalWrite(pacman_config::tofSensor.SENSOR_XSHUT_PIN, HIGH);
   
-  (SENSOR_XSHUT_PIN, OUTPUT);
-  digitalWrite(SENSOR_XSHUT_PIN, HIGH);
-  leftSensor->setTimeout(500);
+  // Initialize tofSensor
+  leftSensor->setTimeout(pacman_config::tofSensor.TIMEOUT);
   while (!leftSensor->init())
   {
       Serial.println("Failed to detect and initialize sensor!");
-      delay(2000);
+      Arduino_h::delay(pacman_config::DELAY_TIME);
   }
+
+  // Start reading continuously
   leftSensor->startContinuous();
 }
 
-
+/**
+* @brief Function-based State Machine using Enum and stateNames objects
+*/
 void gamePlay()
 {
-  int notClicked = digitalRead(pacman_config::joyStick.SW_PIN); // default is 0
-  int noCoin = digitalRead(pacman_config::coinSlot.TRIGGER_PIN); // default is 0
+  // Read joystick and coin acceptor pins
+  int notClicked = Arduino_h::digitalRead(pacman_config::joyStick.SW_PIN); 
+  int noCoin = Arduino_h::digitalRead(pacman_config::coinSlot.TRIGGER_PIN); 
 
-  // lcd.backlight();
-  // std::string currrentState = menu.getCurrentState().getName();
-  // lcd.setCursor(3, 1);
-  // lcd.print(currrentState.c_str());
-
-  //Serial.println(noCoin);
-  // std::cout <<  "noCoin: " << noCoin << std::endl;
-
- if (!noCoin &&  stateIndex == Insert2CoinsIndex)// (!noCoin && menu.getCurrentState().getName() == "Insert 2 Coins"))
+  // Transition to Insert1Coin
+  if ( !noCoin &&  stateIndex == Insert2CoinsIndex )
   {
-    //::cout << "Coin detected" << std::endl;
-    // menu.transition(InsertCoinEvent);
     stateIndex = Insert1CoinIndex;
-    delay(DELAY_TIME);
+    delay(pacman_config::DELAY_TIME);
     lcd.clear();
     lcd.setCursor(3, 1);
     lcd.print("Insert 1 Coin");
   }
-   if (!noCoin && stateIndex == Insert1CoinIndex) // (!noCoin && menu.getCurrentState().getName() == "Insert 1 Coin"))
+  
+  // Transition to Start Game
+  if ( !noCoin && stateIndex == Insert1CoinIndex )
   {
-    //::cout << "Coin detected" << std::endl;
-    // menu.transition(InsertCoinEvent);
     stateIndex = PressToStartIndex;
-    delay(DELAY_TIME);
+    delay(pacman_config::DELAY_TIME);
     lcd.clear();
     lcd.setCursor(3, 1);
     lcd.print("Press to Start!");
   }
 
-  if (!notClicked && stateIndex == PressToStartIndex)// (!notClicked && menu.getCurrentState().getName() == "Press to Start!") // If clicked 
+  // Transition to Play Game
+  if ( !notClicked && stateIndex == PressToStartIndex )
   {
-    // std::cout << "Starting gameplay" << std::endl;
-    // menu.transition(PlayEvent);
     stateIndex = ScoreIndex;
-    delay(DELAY_TIME);
+    delay(pacman_config::DELAY_TIME);
     lcd.clear();
     lcd.setCursor(3, 1);
     lcd.print(F("Score: "));
-    prevTime = second();
+    startTime = second();
   }
 
-  if (stateIndex == ScoreIndex && currTime == GAME_TIME)// (menu.getCurrentState().getName() == "Score: " && currTime == 30)
+  // Transition to Reset Game
+  if ( stateIndex == ScoreIndex && currTime == pacman_config::GAME_TIME )
   {
     
-    setColor(leds, NUM_LEDS, CRGB::Black);
+    setColor( leds, NUM_LEDS, CRGB::Black );
 
-    for ( int i = 0; i < NUM_LEDS ; i++)
+    // Turn on all trampledOver lights to Red
+    for ( int i = 0; i < NUM_LEDS; i++ )
     {
-      if (isTrampledOver[i])
+      if ( isTrampledOver[i] )
       {
         leds[i] = CRGB::Red;
       }
     }
     FastLED.show();
+    delay(pacman_config::DELAY_TIME * 3);
 
-    delay(DELAY_TIME * 3);
+    // Write score
     lcd.clear();
     lcd.setCursor(3,1);
     lcd.print(F("Your Score: "));
     lcd.setCursor(15, 1);
     lcd.print(scoreNum);
-    delay(DELAY_TIME);
+    delay(pacman_config::DELAY_TIME);
+
+    // Write "Restting Game..."
     lcd.setCursor(1, 3); 
     lcd.print(F("Resetting Game..."));
+    delay(pacman_config::DELAY_TIME);
 
-    //menu.transition(ResetGame);
+    // Restting game
     lcd.clear();
-
     lcd.backlight();
     lcd.setCursor(3, 1);
-
     lcd.print(F("Insert 2 Coins"));
     initFastLED();
     scoreNum = 0;
     currTime = 0;
     stateIndex = Insert2CoinsIndex;
-    
-    // std::stringstream ss;
-    // ss << scoreNum;
-    // std::string scoreNumStr = ss.str();
-
-    // std::cout << "New Score: " << scoreNumStr << std::endl;
-    
   };
 
 };
 
-//////////////////////////////////////////////////////////////////////
-
+/**
+* @brief Initializes LED Array
+*/
 void initFastLED()
 {
+  // Creation on Led Array
   FastLED.addLeds<NEOPIXEL, DATA_PIN>(leds, NUM_LEDS);
-  // FastLED.addLeds<NEOPIXEL, DATA_PIN>(leds, NUM_LEDS);
+  
+  // Set all Leds to Black and boolean array to false
   for (int i = 0; i < NUM_LEDS; i++)
   {
     leds[i] = CRGB::Black;
@@ -273,6 +311,11 @@ void initFastLED()
   FastLED.show();
 }
 
+/**
+* @brief Set color 
+* @param ledsPointer GRGB* array 
+* @param color CRGB color
+*/
 void setColor(CRGB* ledsPointer, int n, CRGB color)
 {
   for (int i = 0; i < n; i++)
@@ -284,35 +327,35 @@ void setColor(CRGB* ledsPointer, int n, CRGB color)
   }
 }
 
-
+/**
+* @brief Set every color to a new color
+* @param ledsPointer GRGB* array 
+* @param color CRGB color
+*/
 void setEveryOtherColor(CRGB* ledsPointer, int n, CRGB color)
 {
   for (int i = 0; i < n; i++)
   {
-    if ( !isTrampledOver[i] )
+    if ( !isTrampledOver[i] && i % 2 != 0 )
     {
-      if (i % 2 != 0) // every odd index
-        {
-          *(ledsPointer + i) = color;
-        }
+      *(ledsPointer + i) = color;
     }
-
   } 
 }
 
-
-// Turns on FastLED. Color is based on a second timer (delays loop by a second)
+/**
+* @brief Turns on FastLED-based timer
+* @param sec A integer that defines which color to set and if tehy are blinking
+*/
 void startLED(int sec)
 {
-  //printOut("sec: ", sec, "\n");
-  if (sec <= GAME_TIME / 2) // If under 30 seconds since FastLED lit up
+  if ( sec <= pacman_config::GAME_TIME / 2 ) // If under 30 seconds since FastLED lit up
   {
     setColor(leds, NUM_LEDS, CRGB::SkyBlue);
     FastLED.show();
   }
-  else if (sec > GAME_TIME / 2 && sec < GAME_TIME) // If between 30 sec and 60 sec
+  else if ( sec > NUM_LEDS / 2 && sec < pacman_config::GAME_TIME ) // If between 30 sec and 60 sec
   {
-
     if ( sec % 2 == 0 )
     {
       setColor(leds, NUM_LEDS, CRGB::Black);
@@ -323,39 +366,32 @@ void startLED(int sec)
     }
     FastLED.show();
   }
-  else if (sec > GAME_TIME) // When over a minute
+  else if ( sec > pacman_config::GAME_TIME ) // When over a minute
   {
     setColor(leds, NUM_LEDS, CRGB::BlueViolet);
     FastLED.show();
   }
 }
 
-//////////////////////////////////////////////////////////////////////
-
-
+/**
+* @brief Map distances read by distance objects to leds
+*/
 void mapDistanceToLed()
 {
+  uint8_t ledOfInterestLeft = (int)Arduino_h::map(leftSensor->readRangeContinuousMillimeters(), 0, pacman_config::tofSensor.MAX_SENSOR_RANGE, 0, pacman_config::MAX_LEFT_LED_ID);
+  leds[ledOfInterestLeft] = CRGB::Green;
+  isTrampledOver[ledOfInterestLeft] = true;
+
+  if ( ledOfInterestLeft == pacman_config::MAX_LEFT_LED_ID / 2 )
+  {
+    for (int i = 25; i < 36;  i++)
+    {
+      leds[i] = CRGB::Green;
+    }
+  }
   
-  // For left sensor
- uint8_t ledOfInterestLeft = (int)Arduino_h::map(leftSensor->readRangeContinuousMillimeters(), 0, MAX_LEFT_SENSOR_RANGE, 0, MAX_LEFT_LED_ID);
- leds[ledOfInterestLeft] = CRGB::Green;
- isTrampledOver[ledOfInterestLeft] = true;
-
- if ( ledOfInterestLeft == MAX_LEFT_LED_ID / 2 )
- {
-   // Turn on horizontal lights on the left
-   for (int i = 25; i < 36;  i++)
-   {
-     leds[i] = CRGB::Green;
-   }
- }
-
-  
-  uint8_t rightSesnorReading = rightSensor.read() > MAX_RIGHT_SENSOR_RANGE ? MAX_RIGHT_SENSOR_RANGE : rightSensor.read();
-  //std::cout << "Ultrasonic sensor: " << rightSesnorReading << "\t";
-
-  int ledOfInterestRight = (int)Arduino_h::map(rightSesnorReading, 0, MAX_RIGHT_SENSOR_RANGE, NUM_LEDS, NUM_LEDS / 2);
-    //std::cout << "led " << ledOfInterestRight << std::endl;
+  uint8_t rightSesnorReading = rightSensor.read() > pacman_config::ultrasonicSensor.MAX_SENSOR_RANGE ? pacman_config::ultrasonicSensor.MAX_SENSOR_RANGE : rightSensor.read();
+  int ledOfInterestRight = (int)Arduino_h::map(rightSesnorReading, 0, pacman_config::ultrasonicSensor.MAX_SENSOR_RANGE, NUM_LEDS, NUM_LEDS / 2);
   leds[ledOfInterestRight] = CRGB::Green;
   isTrampledOver[ledOfInterestRight] = true;
   if ( ledOfInterestRight == 58 )
@@ -370,18 +406,14 @@ void mapDistanceToLed()
 
 }
 
+/**
+* @brief Updates scoreNum
+* @return Number of Green LEDs
+*/
 int updateScore()
 {
   uint8_t tmpScore = 0;
-  for ( auto i : leds )
-  {
-    if (i == CRGB::Green) tmpScore++;
-  }
-  //Serial.println(tmpScore);
-  if (scoreNum != tmpScore) 
-  {
-    scoreNum = tmpScore;
-  }
-
+  for ( auto i : leds ) { if ( i == CRGB::Green ) tmpScore++; }
+  if ( scoreNum != tmpScore ) scoreNum = tmpScore;
   return scoreNum;
 }
