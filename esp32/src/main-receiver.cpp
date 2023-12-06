@@ -1,3 +1,13 @@
+/**
+ * @file main-receiver.cpp
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ * @brief Receiver source file for ESP32
+ * @version 0.0.1
+ * @date December 1, 2023
+ * 
+ * @copyright Copyright (c) 2023
+ * 
+ */
 #include <Arduino.h>
 #include <vector>
 #include <esp_now.h>
@@ -7,8 +17,10 @@
 #include <pacman.h>
 
 
-// Structure example to receive data
-// Must match the sender structure
+/**
+ * @brief Data structure to be received from Sender ESP32
+ * 
+ */
 typedef struct test_struct {
   int x;
   int y;
@@ -20,7 +32,13 @@ test_struct message;
 // List of pacmans
 std::vector<Pacman*> pacmans;
 
-// callback function that will be executed when data is received
+/**
+ * @brief Callback function whenever data is received
+ * 
+ * @param mac 
+ * @param incomingData 
+ * @param len 
+ */
 void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
   memcpy(&message, incomingData, sizeof(message));
   //Serial.print("Bytes received: ");

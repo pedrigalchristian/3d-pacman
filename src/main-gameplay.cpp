@@ -1,5 +1,5 @@
 /**
- * @file
+ * @file main-gameplay.cpp
  * @brief 3D Pacman Gameplay using Distance Sensors and LED Arrays
  *
  * State-Machine-oriented file containing behaviors between LED Array,
@@ -14,7 +14,8 @@
  * 3. Drive "Pacman" Car object around Map to turn all Leds to Green within time limit.
  * 4. Timer ends, score is posted, and game resets.
  *
- * @author Christian Pedrigal
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ * @version v0.0.1
  * @date   December 3, 2023
  */
 

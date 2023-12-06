@@ -1,3 +1,12 @@
+/**
+ * @file main-sender.cpp
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ * @brief Sender Source File from ESP32
+ * @version 0.0.1
+ * @date December 1, 2023
+ * 
+ * @copyright Copyright (c) 2023
+ */
 #include <Arduino.h>
 #include <esp_now.h>
 #include <WiFi.h>
@@ -5,16 +14,19 @@
 #include <iostream>
 #include <pacman_config.h>
 
-// REPLACE WITH YOUR ESP RECEIVER'S MAC ADDRESS
+/**
+ * @brief MAC Address of Receiver ESP32
+ * 
+ */
 uint8_t broadcastAddress1[] = {0x30, 0xC6, 0xF7, 0x23, 0x8F, 0x10};
-//uint8_t broadcastAddress2[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
-//uint8_t broadcastAddress2[] = {0x32, 0xAE, 0xA4, 0x07, 0x0D, 0x66};
 
-//#define SW_PIN 27
-#define X_PIN 32
-#define Y_PIN 33
+#define X_PIN 32 // X Pin of Joystick
+#define Y_PIN 33 // Y Pin of Joystick
 
-
+/**
+ * @brief Data structure to be sent through Wifi
+ * 
+ */
 typedef struct test_struct {
   int x;
   int y;
@@ -24,7 +36,12 @@ test_struct joystick;
 
 esp_now_peer_info_t peerInfo;
 
-// callback when data is sent
+/**
+ * @brief Callback function whenever data has been sent. Udpdates status.
+ * 
+ * @param mac_addr 
+ * @param status 
+ */
 void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
   char macStr[18];
   Serial.print("Packet to: ");
@@ -36,24 +53,34 @@ void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
   Serial.println(status == ESP_NOW_SEND_SUCCESS ? "Delivery Success" : "Delivery Fail");
 }
 
- 
+/**
+ * @brief Setup function
+ * 
+ */
 void setup() {
   Serial.begin(115200);
 
+  // Initializes pins
   pinMode(X_PIN, INPUT_PULLUP);
   pinMode(Y_PIN, INPUT_PULLUP);
 
+  // Sets up ESP32 as a Wifi Station
   WiFi.mode(WIFI_STA);
  
+  // Initialize Wifi
   if (esp_now_init() != ESP_OK) {
     Serial.println("Error initializing ESP-NOW");
     return;
   }
   
+  /**
+   * @brief Construct a new esp now register send cb object
+   * 
+   */
   esp_now_register_send_cb(OnDataSent);
    
 
-  // register first peer  
+
   memcpy(peerInfo.peer_addr, broadcastAddress1, 6);
   peerInfo.channel = 0;  
   peerInfo.encrypt = false;
@@ -62,98 +89,32 @@ void setup() {
     Serial.println("Failed to add peer");
     return;
   }
-  //// register second peer  
-  //memcpy(peerInfo.peer_addr, broadcastAddress2, 6);
-  //if (esp_now_add_peer(&peerInfo) != ESP_OK){
-  //  Serial.println("Failed to add peer");
-  //  return;
-  //}
-
 }
- 
+
+/**
+ * @brief Main loop
+ * 
+ */
 void loop() {
-  
-  /*for (int i = pacman_config::pwmLimits.ANALOG_MIN; i < pacman_config::pwmLimits.ANALOG_MAX; i++)
-  {
-    joystick.x = 0;
-    joystick.y = i;
-    esp_err_t result = esp_now_send(0, (uint8_t *) &joystick, sizeof(test_struct));
-    std::cout << "result: " << result << "\t";
 
-    if (result == ESP_OK) {
-      Serial.println("Sent with success");
-    }
-    else {
-      Serial.println("Error sending the data");
-    }
-    std::cout << "result: " << result << "\t";
-    std::cout << "x: " << joystick.x << "\t";
-    std::cout << "y: " << joystick.y << "\n";
-
-  }
-  for (int i = pacman_config::pwmLimits.ANALOG_MIN; i < pacman_config::pwmLimits.ANALOG_MAX; i++)
-  {
-    joystick.x = 0;
-    joystick.y = i;
-    esp_err_t result = esp_now_send(0, (uint8_t *) &joystick, sizeof(test_struct));
-    
-    if (result == ESP_OK) {
-      Serial.println("Sent with success");
-    }
-    else {
-      Serial.println("Error sending the data");
-    }
-    
-    std::cout << "x: " << joystick.x << "\t";
-    std::cout << "y: " << joystick.y << "\n";
-
-  }
-  for (int i = pacman_config::pwmLimits.ANALOG_MAX; i > pacman_config::pwmLimits.ANALOG_MAX; i--)
-  {
-    joystick.x = i;
-    joystick.y = i;
-    esp_err_t result = esp_now_send(0, (uint8_t *) &joystick, sizeof(test_struct));
-    
-    if (result == ESP_OK) {
-      Serial.println("Sent with success");
-    }
-    else {
-      Serial.println("Error sending the data");
-    }
-    
-    std::cout << "x: " << joystick.x << "\t";
-    std::cout << "y: " << joystick.y << "\n";
-
-  }
-
-  joystick.x = 1; // map(analogRead(X_PIN), 0, 4095, 0, 1023);
-  joystick.y = 2; //map(analogRead(Y_PIN), 0, 4095, 0, 1023);
-  */
-
-
+  // Reads joystick values
   joystick.x = analogRead(X_PIN);
   joystick.y = analogRead(Y_PIN);
 
+  // Prints joystick values to Serial console for debugging
   std::cout << "x: " << joystick.x << "\t";
   std::cout << "y: " << joystick.y << "\n";
 
+  /**
+   * @brief Returns succcess/fail result after sent data
+   * 
+   */
   esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *) &joystick, sizeof(test_struct));
-
   if (result == ESP_OK) {
     Serial.println("Sent with success");
   }
   else {
     Serial.println("Error sending the data");
   }
-
-  /* 
-  if (result == ESP_OK) {
-    Serial.println("Sent with success");
-  }
-  else {
-    Serial.println("Error sending the data");
-  }
-  */
-  //delay(500);
 
 }

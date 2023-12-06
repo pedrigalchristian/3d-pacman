@@ -1,78 +1,82 @@
+//
+// !!! WARNING !!! AUTO-GENERATED FILE!
+// PLEASE DO NOT MODIFY IT AND USE "platformio.ini":
+// https://docs.platformio.org/page/projectconf/section_env_build.html#build-flags
+//
 {
-  "configurations": [
-    {
-      "name": "macos-gcc-x86",
-      "includePath": [
-        "${workspaceFolder}/**",
-        "/Users/banditgawd/Dev/3d-pacman/include",
-        "/Users/banditgawd/Dev/3d-pacman/src",
-        "/Users/banditgawd/Dev/3d-pacman/lib/menu_graph",
-        "/Users/banditgawd/Dev/3d-pacman/lib/state_node",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Time",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/DYPlayer/src",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/TM1637",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/TCA9548A/src",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/LiquidCrystal_I2C",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Adafruit PN532",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Adafruit BusIO",
-        "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/Wire/src",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/StandardCplusplus",
-        "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/FastLED/src",
-        "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/SPI/src",
-        "/Users/banditgawd/Dev/3d-pacman/lib",
-        "/Users/banditgawd/.platformio/packages/framework-arduino-avr/cores/arduino",
-        "/Users/banditgawd/.platformio/packages/framework-arduino-avr/variants/standard",
-        "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/SoftwareSerial/src",
-        "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/EEPROM/src",
-        "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/HID/src",
-        ""
-      ],
-      "browse": {
-        "limitSymbolsToIncludedHeaders": true,
-        "path": [
-          "/Users/banditgawd/Dev/3d-pacman/include",
-          "/Users/banditgawd/Dev/3d-pacman/src",
-          "/Users/banditgawd/Dev/3d-pacman/lib/menu_graph",
-          "/Users/banditgawd/Dev/3d-pacman/lib/state_node",
-          "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/VL53L0X",
-          "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Ultrasonic/src",
-          "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/StandardCplusplus",
-          "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/I2CScanner/src",
-          "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Time",
-          "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/LiquidCrystal_I2C",
-          "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/Wire/src",
-          "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/FastLED/src",
-          "/Users/banditgawd/Dev/3d-pacman/lib",
-          "/Users/banditgawd/.platformio/packages/framework-arduino-avr/cores/arduino",
-          "/Users/banditgawd/.platformio/packages/framework-arduino-avr/variants/standard",
-          "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/SPI/src",
-          "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/SoftwareSerial/src",
-          "/Users/banditgawd/Dev/3d-pacman/lib/cartoy",
-          "/Users/banditgawd/Dev/3d-pacman/lib/joy_stick",
-          "/Users/banditgawd/Dev/3d-pacman/lib/pacman",
-          "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/EEPROM/src",
-          "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/HID/src",
-          ""
-        ]
-      },
-      "defines": [
-        "PLATFORMIO=60111",
-        "ARDUINO_AVR_UNO",
-        "F_CPU=16000000L",
-        "ARDUINO_ARCH_AVR",
-        "ARDUINO=10808",
-        "__AVR_ATmega328P__",
-        ""
-      ],
-      "cStandard": "gnu11",
-      "cppStandard": "gnu++11",
-      "compilerPath": "/Users/banditgawd/.platformio/packages/toolchain-atmelavr@1.70300.191015/bin/avr-gcc",
-      "compilerArgs": [
-        "-mmcu=atmega328p",
-        ""
-      ],
-      "intelliSenseMode": "macos-gcc-x86"
-    }
-  ],
-  "version": 4
+    "configurations": [
+        {
+            "name": "PlatformIO",
+            "includePath": [
+                "/Users/banditgawd/Dev/3d-pacman/include",
+                "/Users/banditgawd/Dev/3d-pacman/src",
+                "/Users/banditgawd/Dev/3d-pacman/lib/menu_graph",
+                "/Users/banditgawd/Dev/3d-pacman/lib/state_node",
+                "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/VL53L0X",
+                "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Ultrasonic/src",
+                "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/StandardCplusplus",
+                "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/I2CScanner/src",
+                "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Time",
+                "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/LiquidCrystal_I2C",
+                "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/Wire/src",
+                "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/FastLED/src",
+                "/Users/banditgawd/Dev/3d-pacman/lib",
+                "/Users/banditgawd/.platformio/packages/framework-arduino-avr/cores/arduino",
+                "/Users/banditgawd/.platformio/packages/framework-arduino-avr/variants/standard",
+                "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/SPI/src",
+                "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/SoftwareSerial/src",
+                "/Users/banditgawd/Dev/3d-pacman/lib/cartoy",
+                "/Users/banditgawd/Dev/3d-pacman/lib/joy_stick",
+                "/Users/banditgawd/Dev/3d-pacman/lib/pacman",
+                "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/EEPROM/src",
+                "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/HID/src",
+                ""
+            ],
+            "browse": {
+                "limitSymbolsToIncludedHeaders": true,
+                "path": [
+                    "/Users/banditgawd/Dev/3d-pacman/include",
+                    "/Users/banditgawd/Dev/3d-pacman/src",
+                    "/Users/banditgawd/Dev/3d-pacman/lib/menu_graph",
+                    "/Users/banditgawd/Dev/3d-pacman/lib/state_node",
+                    "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/VL53L0X",
+                    "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Ultrasonic/src",
+                    "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/StandardCplusplus",
+                    "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/I2CScanner/src",
+                    "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/Time",
+                    "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/LiquidCrystal_I2C",
+                    "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/Wire/src",
+                    "/Users/banditgawd/Dev/3d-pacman/.pio/libdeps/main/FastLED/src",
+                    "/Users/banditgawd/Dev/3d-pacman/lib",
+                    "/Users/banditgawd/.platformio/packages/framework-arduino-avr/cores/arduino",
+                    "/Users/banditgawd/.platformio/packages/framework-arduino-avr/variants/standard",
+                    "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/SPI/src",
+                    "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/SoftwareSerial/src",
+                    "/Users/banditgawd/Dev/3d-pacman/lib/cartoy",
+                    "/Users/banditgawd/Dev/3d-pacman/lib/joy_stick",
+                    "/Users/banditgawd/Dev/3d-pacman/lib/pacman",
+                    "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/EEPROM/src",
+                    "/Users/banditgawd/.platformio/packages/framework-arduino-avr/libraries/HID/src",
+                    ""
+                ]
+            },
+            "defines": [
+                "PLATFORMIO=60111",
+                "ARDUINO_AVR_UNO",
+                "F_CPU=16000000L",
+                "ARDUINO_ARCH_AVR",
+                "ARDUINO=10808",
+                "__AVR_ATmega328P__",
+                ""
+            ],
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++11",
+            "compilerPath": "/Users/banditgawd/.platformio/packages/toolchain-atmelavr@1.70300.191015/bin/avr-gcc",
+            "compilerArgs": [
+                "-mmcu=atmega328p",
+                ""
+            ]
+        }
+    ],
+    "version": 4
 }
