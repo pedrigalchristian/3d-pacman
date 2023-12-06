@@ -1,0 +1,187 @@
+\doxysection{pacman.\+h}
+\hypertarget{lib_2pacman_2pacman_8h_source}{}\label{lib_2pacman_2pacman_8h_source}\index{/Users/banditgawd/Dev/3d-\/pacman/lib/pacman/pacman.h@{/Users/banditgawd/Dev/3d-\/pacman/lib/pacman/pacman.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//pacman.h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <config.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <pacman\_config.h>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_pacman}{Pacman}}}
+\DoxyCodeLine{00009\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ uint16\_t\ m\_inAOnePin;}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ uint16\_t\ m\_inATwoPin;}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ uint16\_t\ m\_pwmAPin;}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ uint16\_t\ m\_inBOnePin;}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ uint16\_t\ m\_inBTwoPin;}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ uint16\_t\ m\_pwmBPin;}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ uint16\_t\ m\_standByPin;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ uint16\_t\ m\_dir;}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_speedA;}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_speedB;}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_pacman}{Pacman}}(uint16\_t\ inAOnePin,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ inATwoPin,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ pwmAPin,}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ inBOnePin,}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ inBTwoPin,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ pwmBPin,}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ standByPin)\ :}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_inAOnePin(inAOnePin),}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_inATwoPin(inATwoPin),}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pwmAPin(pwmAPin),}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_inBOnePin(inBOnePin),}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_inBTwoPin(inBTwoPin),}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_pwmBPin(pwmBPin),}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_standByPin(standByPin)}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::pinMode(m\_inAOnePin,\ OUTPUT);}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::pinMode(m\_inATwoPin,\ OUTPUT);}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::pinMode(m\_pwmAPin,\ OUTPUT);}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::pinMode(m\_inBOnePin,\ OUTPUT);}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::pinMode(m\_inBTwoPin,\ OUTPUT);}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::pinMode(m\_pwmBPin,\ OUTPUT);}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::pinMode(m\_standByPin,\ OUTPUT);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::digitalWrite(m\_standByPin,\ HIGH);}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_pacman}{\string~Pacman}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Accessors}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ uint16\_t\ getDirection()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_dir;\ \}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ uint16\_t\ getSpeedA()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_speedA;\ \}}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ uint16\_t\ getSpeedB()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_speedB;\ \}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ uint16\_t\ getinAOneValue()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Arduino\_h::digitalRead(m\_inAOnePin);\ \}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ uint16\_t\ getinATwoValue()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Arduino\_h::digitalRead(m\_inATwoPin);\ \}}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ uint16\_t\ getinBOneValue()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Arduino\_h::digitalRead(m\_inBOnePin);\ \}}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ uint16\_t\ getinBTwoValue()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Arduino\_h::digitalRead(m\_inBTwoPin);\ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ uint16\_t\ moveForward()}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ digitalWrite(this-\/>m\_inAOnePin,\ HIGH);}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ digitalWrite(this-\/>m\_inATwoPin,\ LOW);}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ digitalWrite(this-\/>m\_inBOnePin,\ HIGH);}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ digitalWrite(this-\/>m\_inBTwoPin,\ LOW);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>m\_dir\ =\ DIRECTION::FORWARD;}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>m\_dir;}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ uint16\_t\ moveBackward()}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ digitalWrite(this-\/>m\_inAOnePin,\ LOW);}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ digitalWrite(this-\/>m\_inATwoPin,\ HIGH);}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ digitalWrite(this-\/>m\_inBOnePin,\ LOW);}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ digitalWrite(this-\/>m\_inBTwoPin,\ HIGH);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>m\_dir\ =\ DIRECTION::REVERSE;}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>m\_dir;}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_pacman_a96380bb465eb18972d0dbe9ae7511235}{move}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y)\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ x\ =\ (float)x;}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ x\ >\ pacman\_config::pwmLimits.ANALOG\_MAX\ )}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ =\ pacman\_config::pwmLimits.ANALOG\_MAX;}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (x\ <\ pacman\_config::pwmLimits.ANALOG\_MIN)}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ =\ pacman\_config::pwmLimits.ANALOG\_MIN;}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ y\ =\ (float)y;}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ y\ >\ pacman\_config::pwmLimits.ANALOG\_MAX\ )}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y\ =\ pacman\_config::pwmLimits.ANALOG\_MAX;}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\ x\ <\ pacman\_config::pwmLimits.ANALOG\_MIN\ )}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y\ =\ pacman\_config::pwmLimits.ANALOG\_MIN;}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ y\ >\ pacman\_config::joyStick.UP\_OR\_RIGHT\_THRES)}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>m\_speedA\ =\ map(y,}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::joyStick.UP\_OR\_RIGHT\_THRES,}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MIN,}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MAX);}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>m\_speedB\ =\ map(y,}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::joyStick.UP\_OR\_RIGHT\_THRES,}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MIN,}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MAX);}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>moveForward();}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\ y\ <\ pacman\_config::joyStick.DOWN\_OR\_LEFT\_THRES)}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>m\_speedA\ =\ map(y,}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::joyStick.DOWN\_OR\_LEFT\_THRES,}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MIN,}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MAX);}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>m\_speedB\ =\ map(y,}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::joyStick.DOWN\_OR\_LEFT\_THRES,}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MIN,}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MAX);}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>moveBackward();}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ x\ >\ pacman\_config::joyStick.UP\_OR\_RIGHT\_THRES)}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ xMapped\ =\ map(x,}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::joyStick.UP\_OR\_RIGHT\_THRES,}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MIN,}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MAX);}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (this-\/>m\_speedA)-\/=xMapped;}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (this-\/>m\_speedB)+=xMapped;}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\ x\ <\ pacman\_config::joyStick.DOWN\_OR\_LEFT\_THRES)}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ xMapped\ =\ map(x,}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::joyStick.DOWN\_OR\_LEFT\_THRES,}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MIN,}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pacman\_config::pwmLimits.PWM\_MAX);}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (this-\/>m\_speedA)+=xMapped;}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (this-\/>m\_speedB)-\/=xMapped;}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ this-\/>m\_speedA\ <\ pacman\_config::joyStick.FLOOR\_VAL)}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>m\_speedA\ =\ 0;}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ this-\/>m\_speedB\ <\ pacman\_config::joyStick.FLOOR\_VAL)}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>m\_speedB\ =\ 0;}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::analogWrite(this-\/>m\_pwmAPin,\ this-\/>m\_speedA);}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ Arduino\_h::analogWrite(this-\/>m\_pwmBPin,\ this-\/>m\_speedB);}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \}\ \ }
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \};}
+\DoxyCodeLine{00188\ }
+
+\end{DoxyCode}

@@ -1,0 +1,98 @@
+\doxysection{Menu\+Graph Class Reference}
+\hypertarget{class_menu_graph}{}\label{class_menu_graph}\index{MenuGraph@{MenuGraph}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_menu_graph_a6d8244a84bed111f21b07a7dd4ee33bc}{Menu\+Graph}} ()
+\item 
+\mbox{\hyperlink{class_menu_graph_a17121ab3a915d1462b73b6df9a093c31}{Menu\+Graph}} (\mbox{\hyperlink{class_state_node}{State\+Node}} init\+State)
+\item 
+\mbox{\hyperlink{class_state_node}{State\+Node}} \mbox{\hyperlink{class_menu_graph_ab2eac4c9bc47e6422e94597aca7b113b}{get\+Current\+State}} ()
+\item 
+void \mbox{\hyperlink{class_menu_graph_a2bcec07d022783dcae491475c55aaf9e}{add\+Edge}} (\mbox{\hyperlink{class_state_node}{State\+Node}} key, Event event, \mbox{\hyperlink{class_state_node}{State\+Node}} value)
+\item 
+void \mbox{\hyperlink{class_menu_graph_ab8073405a5db34180ee88e456cfa7edd}{print\+Graph}} ()
+\item 
+\mbox{\hyperlink{class_state_node}{State\+Node}} \mbox{\hyperlink{class_menu_graph_adf0ec77aff3c8cd4a7fe07e5eea97adb}{transition}} (Event event)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_menu_graph_a6d8244a84bed111f21b07a7dd4ee33bc}\label{class_menu_graph_a6d8244a84bed111f21b07a7dd4ee33bc} 
+\index{MenuGraph@{MenuGraph}!MenuGraph@{MenuGraph}}
+\index{MenuGraph@{MenuGraph}!MenuGraph@{MenuGraph}}
+\doxysubsubsection{\texorpdfstring{MenuGraph()}{MenuGraph()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Menu\+Graph\+::\+Menu\+Graph (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Default constructor for Menu Graph \Hypertarget{class_menu_graph_a17121ab3a915d1462b73b6df9a093c31}\label{class_menu_graph_a17121ab3a915d1462b73b6df9a093c31} 
+\index{MenuGraph@{MenuGraph}!MenuGraph@{MenuGraph}}
+\index{MenuGraph@{MenuGraph}!MenuGraph@{MenuGraph}}
+\doxysubsubsection{\texorpdfstring{MenuGraph()}{MenuGraph()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Menu\+Graph\+::\+Menu\+Graph (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_state_node}{State\+Node}}}]{init\+State }\end{DoxyParamCaption})}
+
+Parametrized constructor for Menu Graph
+
+
+\begin{DoxyParams}{Parameters}
+{\em init\+State} & initial state (\doxylink{class_state_node}{State\+Node}) of Menu Graph \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_menu_graph_a2bcec07d022783dcae491475c55aaf9e}\label{class_menu_graph_a2bcec07d022783dcae491475c55aaf9e} 
+\index{MenuGraph@{MenuGraph}!addEdge@{addEdge}}
+\index{addEdge@{addEdge}!MenuGraph@{MenuGraph}}
+\doxysubsubsection{\texorpdfstring{addEdge()}{addEdge()}}
+{\footnotesize\ttfamily void Menu\+Graph\+::add\+Edge (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_state_node}{State\+Node}}}]{key,  }\item[{Event}]{event,  }\item[{\mbox{\hyperlink{class_state_node}{State\+Node}}}]{value }\end{DoxyParamCaption})}
+
+Adds edge from key \doxylink{class_state_node}{State\+Node} to value \doxylink{class_state_node}{State\+Node} based on Event.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & \doxylink{class_state_node}{State\+Node} key to std\+::typeindex for map \\
+\hline
+{\em event} & Event object for inner key for inner map \\
+\hline
+{\em value} & \doxylink{class_state_node}{State\+Node} value for value\textquotesingle{}s inner map \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_menu_graph_ab2eac4c9bc47e6422e94597aca7b113b}\label{class_menu_graph_ab2eac4c9bc47e6422e94597aca7b113b} 
+\index{MenuGraph@{MenuGraph}!getCurrentState@{getCurrentState}}
+\index{getCurrentState@{getCurrentState}!MenuGraph@{MenuGraph}}
+\doxysubsubsection{\texorpdfstring{getCurrentState()}{getCurrentState()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_state_node}{State\+Node}} Menu\+Graph\+::get\+Current\+State (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Accesses the current state (\doxylink{class_state_node}{State\+Node} object).
+
+\begin{DoxyReturn}{Returns}
+current state of the Menu graph 
+\end{DoxyReturn}
+\Hypertarget{class_menu_graph_ab8073405a5db34180ee88e456cfa7edd}\label{class_menu_graph_ab8073405a5db34180ee88e456cfa7edd} 
+\index{MenuGraph@{MenuGraph}!printGraph@{printGraph}}
+\index{printGraph@{printGraph}!MenuGraph@{MenuGraph}}
+\doxysubsubsection{\texorpdfstring{printGraph()}{printGraph()}}
+{\footnotesize\ttfamily void Menu\+Graph\+::print\+Graph (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Outputs adjacency list of graph \Hypertarget{class_menu_graph_adf0ec77aff3c8cd4a7fe07e5eea97adb}\label{class_menu_graph_adf0ec77aff3c8cd4a7fe07e5eea97adb} 
+\index{MenuGraph@{MenuGraph}!transition@{transition}}
+\index{transition@{transition}!MenuGraph@{MenuGraph}}
+\doxysubsubsection{\texorpdfstring{transition()}{transition()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_state_node}{State\+Node}} Menu\+Graph\+::transition (\begin{DoxyParamCaption}\item[{Event}]{event }\end{DoxyParamCaption})}
+
+Updates current state of Menu graph based on event.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Event cause transition from one state to another \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{class_state_node}{State\+Node} new state that Graph has transitioned to 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/banditgawd/\+Dev/3d-\/pacman/lib/menu\+\_\+graph/menu\+\_\+graph.\+h\item 
+/\+Users/banditgawd/\+Dev/3d-\/pacman/lib/menu\+\_\+graph/menu\+\_\+graph.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,59 @@
+\doxysection{pacman\+\_\+config.\+h}
+\hypertarget{include_2pacman__config_8h_source}{}\label{include_2pacman__config_8h_source}\index{/Users/banditgawd/Dev/3d-\/pacman/include/pacman\_config.h@{/Users/banditgawd/Dev/3d-\/pacman/include/pacman\_config.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ pacman\_config.h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <config.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ NUM\_LEDS\ 71}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DATA\_PIN\ 3}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }pacman\_config}
+\DoxyCodeLine{00009\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint16\_t\ DELAY\_TIME\ =\ 2000;}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ GAME\_TIME\ =\ 45;}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ MAX\_LEFT\_LED\_ID\ =\ 40;}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_i2_c___p_i_n_s}{I2C\_PINS}}\ lcdDisplay}
+\DoxyCodeLine{00016\ \ \ \ \ \{}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ .SDA\_PIN\ =\ 0,}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ .SCL\_PIN\ =\ 0,}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ .ADDRESS\ =\ 0x27}
+\DoxyCodeLine{00020\ \ \ \ \ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_j_o_y_s_t_i_c_k___p_i_n_s}{JOYSTICK\_PINS}}\ joyStick}
+\DoxyCodeLine{00023\ \ \ \ \ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ .SW\_PIN\ =\ 0,}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ .X\_PIN\ =\ 10,}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ .Y\_PIN\ =\ 11,}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ .UP\_OR\_RIGHT\_THRES\ =\ 550,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ .DOWN\_OR\_LEFT\_THRES\ =\ 470,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ .FLOOR\_VAL\ =\ 70}
+\DoxyCodeLine{00030\ \ \ \ \ \};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_c_o_i_n___a_c_c_e_p_t_o_r___p_i_n_s}{COIN\_ACCEPTOR\_PINS}}\ coinSlot}
+\DoxyCodeLine{00033\ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ .TRIGGER\_PIN\ =\ 2}
+\DoxyCodeLine{00035\ \ \ \ \ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_u_l_t_r_a_s_o_n_i_c___s_e_n_s_o_r}{ULTRASONIC\_SENSOR}}\ ultrasonicSensor}
+\DoxyCodeLine{00038\ \ \ \ \ \{}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ .ECHO\_PIN\ =\ 13,}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ .TRIG\_PIN\ =\ 12,}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ .MAX\_SENSOR\_RANGE\ =\ 40}
+\DoxyCodeLine{00042\ \ \ \ \ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_t_o_f___s_e_n_s_o_r}{TOF\_SENSOR}}\ tofSensor}
+\DoxyCodeLine{00045\ \ \ \ \ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ .MAX\_SENSOR\_RANGE\ =\ 235,}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ .SENSOR\_XSHUT\_PIN\ =\ 5,}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ .TIMEOUT\ =\ 500}
+\DoxyCodeLine{00049\ \ \ \ \ \};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \};}
+\DoxyCodeLine{00053\ }
+
+\end{DoxyCode}

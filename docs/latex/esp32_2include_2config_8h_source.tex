@@ -1,0 +1,120 @@
+\doxysection{config.\+h}
+\hypertarget{esp32_2include_2config_8h_source}{}\label{esp32_2include_2config_8h_source}\index{/Users/banditgawd/Dev/3d-\/pacman/esp32/include/config.h@{/Users/banditgawd/Dev/3d-\/pacman/esp32/include/config.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ config.h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_p_l_a_y_e_r___p_i_n_s}{PLAYER\_PINS}}}
+\DoxyCodeLine{00007\ \{}
+\DoxyCodeLine{00008\ \ \ \ \ uint16\_t\ IN1\_A\_PIN;}
+\DoxyCodeLine{00009\ \ \ \ \ uint16\_t\ IN2\_A\_PIN;}
+\DoxyCodeLine{00010\ \ \ \ \ uint16\_t\ PWM\_A\_PIN;}
+\DoxyCodeLine{00011\ \ \ \ \ uint16\_t\ IN1\_B\_PIN;}
+\DoxyCodeLine{00012\ \ \ \ \ uint16\_t\ IN2\_B\_PIN;}
+\DoxyCodeLine{00013\ \ \ \ \ uint16\_t\ PWM\_B\_PIN;}
+\DoxyCodeLine{00014\ \ \ \ \ uint16\_t\ STANDBY\_PIN;}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_p_w_m___l_i_m_i_t_s}{PWM\_LIMITS}}}
+\DoxyCodeLine{00019\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{float}\ PWM\_MIN;}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{float}\ PWM\_MAX;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{float}\ ANALOG\_MIN;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{float}\ ANALOG\_MAX;}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_l_i_g_h_t___p_i_n_s}{LIGHT\_PINS}}}
+\DoxyCodeLine{00027\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ uint16\_t\ DATA\_PIN;}
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_i2_c___p_i_n_s}{I2C\_PINS}}}
+\DoxyCodeLine{00032\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ uint16\_t\ SDA\_PIN;}
+\DoxyCodeLine{00034\ \ \ \ \ uint16\_t\ SCL\_PIN;}
+\DoxyCodeLine{00035\ \ \ \ \ uint16\_t\ ADDRESS;}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_c_o_i_n___a_c_c_e_p_t_o_r___p_i_n_s}{COIN\_ACCEPTOR\_PINS}}}
+\DoxyCodeLine{00039\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ uint16\_t\ TRIGGER\_PIN;}
+\DoxyCodeLine{00041\ \};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_d_i_g_i_t___d_i_s_p_l_a_y___p_i_n_s}{DIGIT\_DISPLAY\_PINS}}}
+\DoxyCodeLine{00044\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ uint16\_t\ DATA\_PIN;}
+\DoxyCodeLine{00046\ \ \ \ \ uint16\_t\ CLK\_PIN;}
+\DoxyCodeLine{00047\ \};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_j_o_y_s_t_i_c_k___p_i_n_s}{JOYSTICK\_PINS}}}
+\DoxyCodeLine{00050\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ uint16\_t\ SW\_PIN;}
+\DoxyCodeLine{00052\ \ \ \ \ uint16\_t\ X\_PIN;}
+\DoxyCodeLine{00053\ \ \ \ \ uint16\_t\ Y\_PIN;}
+\DoxyCodeLine{00054\ \ \ \ \ uint16\_t\ UP\_OR\_RIGHT\_THRES;}
+\DoxyCodeLine{00055\ \ \ \ \ uint16\_t\ DOWN\_OR\_LEFT\_THRES;}
+\DoxyCodeLine{00056\ \ \ \ \ uint16\_t\ FLOOR\_VAL;}
+\DoxyCodeLine{00057\ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_m_p3___p_l_a_y_e_r___p_i_n_s}{MP3\_PLAYER\_PINS}}}
+\DoxyCodeLine{00060\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ uint16\_t\ AUDIO\_1\_PIN;}
+\DoxyCodeLine{00062\ \ \ \ \ uint16\_t\ AUDIO\_2\_PIN;}
+\DoxyCodeLine{00063\ \ \ \ \ uint16\_t\ AUDIO\_3\_PIN;}
+\DoxyCodeLine{00064\ \ \ \ \ uint16\_t\ AUDIO\_4\_PIN;}
+\DoxyCodeLine{00065\ \ \ \ \ uint16\_t\ AUDIO\_5\_PIN;}
+\DoxyCodeLine{00066\ \ \ \ \ uint16\_t\ AUDIO\_6\_PIN;}
+\DoxyCodeLine{00067\ \ \ \ \ uint16\_t\ AUDIO\_7\_PIN;}
+\DoxyCodeLine{00068\ \};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_d_e_m_u_x___p_i_n_s}{DEMUX\_PINS}}}
+\DoxyCodeLine{00071\ \{}
+\DoxyCodeLine{00072\ \ \ \ \ uint16\_t\ SIG\_PIN;}
+\DoxyCodeLine{00073\ \ \ \ \ uint16\_t\ SI0\_PIN;}
+\DoxyCodeLine{00074\ \ \ \ \ uint16\_t\ SI1\_PIN;}
+\DoxyCodeLine{00075\ \ \ \ \ uint16\_t\ SI2\_PIN;}
+\DoxyCodeLine{00076\ \ \ \ \ uint16\_t\ SI3\_PIN;}
+\DoxyCodeLine{00077\ \ \ \ \ uint16\_t\ ENC\_PIN;}
+\DoxyCodeLine{00078\ \};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_d_e_m_u_x__12_c___p_i_n_s}{DEMUX\_12C\_PINS}}}
+\DoxyCodeLine{00081\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ uint16\_t\ SDA\_PIN;}
+\DoxyCodeLine{00083\ \ \ \ \ uint16\_t\ SCL\_PIN;}
+\DoxyCodeLine{00084\ \ \ \ \ uint16\_t\ A0\_PIN;}
+\DoxyCodeLine{00085\ \ \ \ \ uint16\_t\ A1\_PIN;}
+\DoxyCodeLine{00086\ \ \ \ \ uint16\_t\ A2\_PIN;}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \};}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_p_r_i_m_a_r_y___c_o_n_t_r_o_l_l_e_r}{PRIMARY\_CONTROLLER}}}
+\DoxyCodeLine{00091\ \{}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ uint16\_t\ SECONDARY\_CONTROLLER\_PIN\_TX;}
+\DoxyCodeLine{00094\ \ \ \ \ uint16\_t\ SECONDARY\_CONTROLLER\_PIN\_RX;}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_s_e_c_o_n_d_a_r_y___c_o_n_t_r_o_l_l_e_r}{SECONDARY\_CONTROLLER}}}
+\DoxyCodeLine{00100\ \{}
+\DoxyCodeLine{00101\ \ \ \ \ uint16\_t\ PRIMARY\_CONTROLLER\_PIN\_TX;}
+\DoxyCodeLine{00102\ \ \ \ \ uint16\_t\ PRIMARY\_CONTROLLER\_PIN\_RX;}
+\DoxyCodeLine{00103\ \ \ \ \ uint16\_t\ TERTIARY\_CONTROLLER\_PIN\_TX;}
+\DoxyCodeLine{00104\ \ \ \ \ uint16\_t\ TERTIARY\_CONTROLLER\_PIN\_RX;}
+\DoxyCodeLine{00105\ \};}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_t_e_r_t_i_a_r_y___c_o_n_t_r_o_l_l_e_r}{TERTIARY\_CONTROLLER}}}
+\DoxyCodeLine{00108\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ uint16\_t\ SECONDARY\_CONTROLLER\_PIN\_TX;}
+\DoxyCodeLine{00110\ \ \ \ \ uint16\_t\ SECONDARY\_CONTROLLER\_PIN\_RX;}
+\DoxyCodeLine{00111\ \};}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \textcolor{keyword}{enum}\ DIRECTION\ :\ uint16\_t\ \{\ FORWARD\ =\ 1,\ REVERSE\ =\ 0\ \};}
+\DoxyCodeLine{00114\ }
+
+\end{DoxyCode}

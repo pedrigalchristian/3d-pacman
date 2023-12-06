@@ -1,0 +1,54 @@
+\doxysection{cartoy.\+h}
+\hypertarget{esp32_2lib_2cartoy_2cartoy_8h_source}{}\label{esp32_2lib_2cartoy_2cartoy_8h_source}\index{/Users/banditgawd/Dev/3d-\/pacman/esp32/lib/cartoy/cartoy.h@{/Users/banditgawd/Dev/3d-\/pacman/esp32/lib/cartoy/cartoy.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//cartoy.h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <config.h>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_car_toy}{CarToy}}}
+\DoxyCodeLine{00007\ \{}
+\DoxyCodeLine{00008\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ uint16\_t\ m\_inAOnePin;}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ uint16\_t\ m\_inATwoPin;}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ uint16\_t\ m\_pwmAPin;}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ uint16\_t\ m\_inBOnePin;}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ uint16\_t\ m\_inBTwoPin;}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ uint16\_t\ m\_pwmBPin;}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ uint16\_t\ m\_standByPin;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ uint16\_t\ m\_dir;}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_speedA;}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_speedB;}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_car_toy}{CarToy}}(uint16\_t\ inAOnePin,}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ inATwoPin,}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ pwmAPin,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ inBOnePin,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ inBTwoPin,}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ pwmBPin,}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ standByPin);}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_car_toy}{\string~CarToy}}();}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Accessors}}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ uint16\_t\ getDirection()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ uint16\_t\ getSpeedA()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ uint16\_t\ getSpeedB()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ uint16\_t\ getinAOneValue()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ uint16\_t\ getinATwoValue()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ uint16\_t\ getinBOneValue()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ uint16\_t\ getinBTwoValue()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Modifiers}}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ uint16\_t\ moveForward();}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ uint16\_t\ moveBackward();}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_car_toy_a72faa0b7c684da09fdf1d449b0a43cf2}{move}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \};}
+
+\end{DoxyCode}

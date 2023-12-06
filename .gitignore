@@ -1,2 +1,4 @@
 **/.pio
 **/.vscode
+# Large media (demo videos) are kept in OneDrive: Pictures/Projects/Pacman-3D
+*.mov

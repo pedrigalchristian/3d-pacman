@@ -1,0 +1,28 @@
+\chapter{How to install Platform\+IO IDE + Core\+:}
+\hypertarget{md__s_o_p-_install-_platform_i_o-_i_d_e-_core}{}\label{md__s_o_p-_install-_platform_i_o-_i_d_e-_core}\index{How to install PlatformIO IDE + Core:@{How to install PlatformIO IDE + Core:}}
+\label{md__s_o_p-_install-_platform_i_o-_i_d_e-_core_autotoc_md0}%
+\Hypertarget{md__s_o_p-_install-_platform_i_o-_i_d_e-_core_autotoc_md0}%
+ \hypertarget{md__s_o_p-_install-_platform_i_o-_i_d_e-_core_autotoc_md1}{}\doxysection{\texorpdfstring{1. Install Platform\+IO IDE}{1. Install PlatformIO IDE}}\label{md__s_o_p-_install-_platform_i_o-_i_d_e-_core_autotoc_md1}
+1.\+1 Go to Extensions on VS Code
+
+1.\+2 Search for Platform\+IO and Install\hypertarget{md__s_o_p-_install-_platform_i_o-_i_d_e-_core_autotoc_md2}{}\doxysection{\texorpdfstring{2. Install Platform\+IO Core}{2. Install PlatformIO Core}}\label{md__s_o_p-_install-_platform_i_o-_i_d_e-_core_autotoc_md2}
+2.\+1 Run the installer script by running this \href{https://docs.platformio.org/en/latest/core/installation/methods/installer-script.html}{\texttt{ command}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{curl\ -\/fsSL\ -\/o\ get-\/platformio.py\ https://raw.githubusercontent.com/platformio/platformio-\/core-\/installer/master/get-\/platformio.py}
+\DoxyCodeLine{python3\ get-\/platformio.py}
+
+\end{DoxyCode}
+
+
+2.\+2 Add shell \href{https://docs.platformio.org/en/latest/core/installation/shell-commands.html\#piocore-install-shell-commands}{\texttt{ commands}} (i.\+e. be able to run {\ttfamily pio} commands on any shell) by adding these symlinks\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ln\ -\/s\ \string~/.platformio/penv/bin/platformio\ \string~/.local/bin/platformio}
+\DoxyCodeLine{ln\ -\/s\ \string~/.platformio/penv/bin/pio\ \string~/.local/bin/pio}
+\DoxyCodeLine{ln\ -\/s\ \string~/.platformio/penv/bin/piodebuggdb\ \string~/.local/bin/piodebuggdb}
+
+\end{DoxyCode}
+ 

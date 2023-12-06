@@ -1,0 +1,42 @@
+\doxysection{distance\+\_\+reader.\+h}
+\hypertarget{distance__reader_8h_source}{}\label{distance__reader_8h_source}\index{/Users/banditgawd/Dev/3d-\/pacman/lib/distance\_reader.h@{/Users/banditgawd/Dev/3d-\/pacman/lib/distance\_reader.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ distane\_reader.h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <FastLED.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_distance_l_e_d}{DistanceLED}}}
+\DoxyCodeLine{00008\ \{}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ uint16\_t\ m\_lightPin;}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_distance_l_e_d}{DistanceLED}}(CRGB\ \mbox{\hyperlink{main-gameplay_8cpp_a1b4f26a01e11d7eb2848bc41b0f6dd9d}{leds}}[],\ uint16\_t\ lightPin)\ :}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \ \ \ m\_lightPin(lightPin)}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 100;\ i++)}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_leds[i]\ =\ \mbox{\hyperlink{main-gameplay_8cpp_a1b4f26a01e11d7eb2848bc41b0f6dd9d}{leds}}[i];}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \ \ \ \ FastLED.addLeds<NEOPIXEL,\ m\_lightPin>(m\_leds,\ (int)\ (\textcolor{keyword}{sizeof}(\mbox{\hyperlink{main-gameplay_8cpp_a1b4f26a01e11d7eb2848bc41b0f6dd9d}{leds}})\ /\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{main-gameplay_8cpp_a1b4f26a01e11d7eb2848bc41b0f6dd9d}{leds}}[0])\ ));}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ uint16\_t\ getDistance()\ \textcolor{keyword}{const}\ \ =\ 0;}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ uint16\_t\ updateLED()}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ mapDistanceToLED()}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ FastLED}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \};}
+
+\end{DoxyCode}

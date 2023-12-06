@@ -1,0 +1,111 @@
+\doxysection{/\+Users/banditgawd/\+Dev/3d-\/pacman/esp32/src/main-\/sender.cpp File Reference}
+\hypertarget{main-sender_8cpp}{}\label{main-sender_8cpp}\index{/Users/banditgawd/Dev/3d-\/pacman/esp32/src/main-\/sender.cpp@{/Users/banditgawd/Dev/3d-\/pacman/esp32/src/main-\/sender.cpp}}
+
+
+Sender Source File from ESP32.  
+
+
+{\ttfamily \#include $<$Arduino.\+h$>$}\newline
+{\ttfamily \#include $<$esp\+\_\+now.\+h$>$}\newline
+{\ttfamily \#include $<$Wi\+Fi.\+h$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$pacman\+\_\+config.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structtest__struct}{test\+\_\+struct}}
+\begin{DoxyCompactList}\small\item\em Data structure to be received from Sender ESP32. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main-sender_8cpp_adabdc2924b6e0b5c39081ba44e2cddf6}\label{main-sender_8cpp_adabdc2924b6e0b5c39081ba44e2cddf6} 
+\#define {\bfseries X\+\_\+\+PIN}~32
+\item 
+\Hypertarget{main-sender_8cpp_a4f6c429a993b9ce002421b71ea72821d}\label{main-sender_8cpp_a4f6c429a993b9ce002421b71ea72821d} 
+\#define {\bfseries Y\+\_\+\+PIN}~33
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main-sender_8cpp_a41a214fe5a751c34150bcdecd1bcf6f5}\label{main-sender_8cpp_a41a214fe5a751c34150bcdecd1bcf6f5} 
+typedef struct \mbox{\hyperlink{structtest__struct}{test\+\_\+struct}} {\bfseries test\+\_\+struct}
+\begin{DoxyCompactList}\small\item\em Data structure to be sent through Wifi. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{main-sender_8cpp_a1ec6b84c5d1247e1390758d6df12d0dc}{On\+Data\+Sent}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}mac\+\_\+addr, esp\+\_\+now\+\_\+send\+\_\+status\+\_\+t status)
+\begin{DoxyCompactList}\small\item\em Callback function whenever data has been sent. Udpdates status. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main-sender_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}} ()
+\begin{DoxyCompactList}\small\item\em Setup function. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main-sender_8cpp_afe461d27b9c48d5921c00d521181f12f}{loop}} ()
+\begin{DoxyCompactList}\small\item\em Main loop. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main-sender_8cpp_a2a8c18e9a7ffa25b72153b26532db548}\label{main-sender_8cpp_a2a8c18e9a7ffa25b72153b26532db548} 
+uint8\+\_\+t {\bfseries broadcast\+Address1} \mbox{[}$\,$\mbox{]} = \{0x30, 0x\+C6, 0x\+F7, 0x23, 0x8F, 0x10\}
+\begin{DoxyCompactList}\small\item\em MAC Address of Receiver ESP32. \end{DoxyCompactList}\item 
+\Hypertarget{main-sender_8cpp_a470c90f5b893d437efdad8f8141aa644}\label{main-sender_8cpp_a470c90f5b893d437efdad8f8141aa644} 
+\mbox{\hyperlink{structtest__struct}{test\+\_\+struct}} {\bfseries joystick}
+\item 
+\Hypertarget{main-sender_8cpp_a460dd048dadae7ce7815b6d61b7084f6}\label{main-sender_8cpp_a460dd048dadae7ce7815b6d61b7084f6} 
+esp\+\_\+now\+\_\+peer\+\_\+info\+\_\+t {\bfseries peer\+Info}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Sender Source File from ESP32. 
+
+\begin{DoxyAuthor}{Author}
+Christian Pedrigal (\href{mailto:cpedrigal@scu.edu}{\texttt{ cpedrigal@scu.\+edu}}) 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+0.\+0.\+1 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+December 1, 2023
+\end{DoxyDate}
+\begin{DoxyCopyright}{Copyright}
+Copyright (c) 2023 
+\end{DoxyCopyright}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main-sender_8cpp_afe461d27b9c48d5921c00d521181f12f}\label{main-sender_8cpp_afe461d27b9c48d5921c00d521181f12f} 
+\index{main-\/sender.cpp@{main-\/sender.cpp}!loop@{loop}}
+\index{loop@{loop}!main-\/sender.cpp@{main-\/sender.cpp}}
+\doxysubsubsection{\texorpdfstring{loop()}{loop()}}
+{\footnotesize\ttfamily void loop (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Main loop. 
+
+Returns succcess/fail result after sent data\Hypertarget{main-sender_8cpp_a1ec6b84c5d1247e1390758d6df12d0dc}\label{main-sender_8cpp_a1ec6b84c5d1247e1390758d6df12d0dc} 
+\index{main-\/sender.cpp@{main-\/sender.cpp}!OnDataSent@{OnDataSent}}
+\index{OnDataSent@{OnDataSent}!main-\/sender.cpp@{main-\/sender.cpp}}
+\doxysubsubsection{\texorpdfstring{OnDataSent()}{OnDataSent()}}
+{\footnotesize\ttfamily void On\+Data\+Sent (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{mac\+\_\+addr,  }\item[{esp\+\_\+now\+\_\+send\+\_\+status\+\_\+t}]{status }\end{DoxyParamCaption})}
+
+
+
+Callback function whenever data has been sent. Udpdates status. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mac\+\_\+addr} & \\
+\hline
+{\em status} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main-sender_8cpp_a4fc01d736fe50cf5b977f755b675f11d}\label{main-sender_8cpp_a4fc01d736fe50cf5b977f755b675f11d} 
+\index{main-\/sender.cpp@{main-\/sender.cpp}!setup@{setup}}
+\index{setup@{setup}!main-\/sender.cpp@{main-\/sender.cpp}}
+\doxysubsubsection{\texorpdfstring{setup()}{setup()}}
+{\footnotesize\ttfamily void setup (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Setup function. 
+
+Construct a new esp now register send cb object

@@ -1,0 +1,29 @@
+\doxysection{menu\+\_\+graph.\+h}
+\hypertarget{menu__graph_8h_source}{}\label{menu__graph_8h_source}\index{/Users/banditgawd/Dev/3d-\/pacman/lib/menu\_graph/menu\_graph.h@{/Users/banditgawd/Dev/3d-\/pacman/lib/menu\_graph/menu\_graph.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#ifndef\ MENU\_GRAPH}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#define\ MENU\_GRAPH}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <StandardCplusplus.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <state\_node.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <event.h>}\ \textcolor{comment}{//\ \#include\ "{}event.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_menu_graph}{MenuGraph}}\ }
+\DoxyCodeLine{00010\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_state_node}{StateNode}}\ currentState;}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ std::map<std::string,\ std::map<Event,\ StateNode>>\ adjacencyMap;}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_menu_graph_a6d8244a84bed111f21b07a7dd4ee33bc}{MenuGraph}}();}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_menu_graph_a6d8244a84bed111f21b07a7dd4ee33bc}{MenuGraph}}(\mbox{\hyperlink{class_state_node}{StateNode}}\ initState);}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_state_node}{StateNode}}\ \mbox{\hyperlink{class_menu_graph_ab2eac4c9bc47e6422e94597aca7b113b}{getCurrentState}}();}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_menu_graph_a2bcec07d022783dcae491475c55aaf9e}{addEdge}}(\mbox{\hyperlink{class_state_node}{StateNode}}\ key,\ Event\ event,\ \mbox{\hyperlink{class_state_node}{StateNode}}\ value);}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_menu_graph_ab8073405a5db34180ee88e456cfa7edd}{printGraph}}();}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_state_node}{StateNode}}\ \mbox{\hyperlink{class_menu_graph_adf0ec77aff3c8cd4a7fe07e5eea97adb}{transition}}(Event\ event);}
+\DoxyCodeLine{00021\ \};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

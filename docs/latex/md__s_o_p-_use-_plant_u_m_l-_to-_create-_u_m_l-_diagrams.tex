@@ -1,0 +1,29 @@
+\chapter{Create UML Diagams directly on VS Code using Plant UML}
+\hypertarget{md__s_o_p-_use-_plant_u_m_l-_to-_create-_u_m_l-_diagrams}{}\label{md__s_o_p-_use-_plant_u_m_l-_to-_create-_u_m_l-_diagrams}\index{Create UML Diagams directly on VS Code using Plant UML@{Create UML Diagams directly on VS Code using Plant UML}}
+\label{md__s_o_p-_use-_plant_u_m_l-_to-_create-_u_m_l-_diagrams_autotoc_md3}%
+\Hypertarget{md__s_o_p-_use-_plant_u_m_l-_to-_create-_u_m_l-_diagrams_autotoc_md3}%
+ \hypertarget{md__s_o_p-_use-_plant_u_m_l-_to-_create-_u_m_l-_diagrams_autotoc_md4}{}\doxysection{\texorpdfstring{1. Download VS Code Extension}{1. Download VS Code Extension}}\label{md__s_o_p-_use-_plant_u_m_l-_to-_create-_u_m_l-_diagrams_autotoc_md4}
+1.\+1 Search for "{}\+Plant\+UML"{} on the Extensions workplace and install.
+
+1.\+2 (Note) There are extra installations for Mac\+OS, as said in the {\bfseries{Requirements}} section of the Plant\+UML extension downloaded previously in Step 1.\+1. For example, I downloaded the following\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{brew\ install\ -\/-\/cask\ temurin}
+\DoxyCodeLine{brew\ install\ graphviz}
+
+\end{DoxyCode}
+\hypertarget{md__s_o_p-_use-_plant_u_m_l-_to-_create-_u_m_l-_diagrams_autotoc_md5}{}\doxysection{\texorpdfstring{2. Learn the syntax}{2. Learn the syntax}}\label{md__s_o_p-_use-_plant_u_m_l-_to-_create-_u_m_l-_diagrams_autotoc_md5}
+2.\+1 Follow this nice \href{https://www.youtube.com/watch?v=9CLE33qPIvI&t=53s}{\texttt{ You\+Tube video}}. This \href{(https://www.youtube.com/watch?v=xkwJ9GwgZJU)}{\texttt{ one}} is optional.
+
+Arrows\+:  \texorpdfstring{$<$}{<}\texorpdfstring{$\vert$}{|}-- = Inheritance   o-- Aggregation (Association)=   \texorpdfstring{$\ast$}{*}-- = Composition (Association)   -\/-\/\texorpdfstring{$>$}{>} = Association   ..\texorpdfstring{$>$}{>} = Dependency   \&lt Object \&gt ..\texorpdfstring{$>$}{>} \&lt Object \&gt \+: \&lt text \&gt = Dependency with $<$text$>$  
+
+Access Specifiers  {\ttfamily +} = public  {\ttfamily \#} = protected  {\ttfamily -\/} = private
+
+2.\+2 Cheat sheet \href{https://ogom.github.io/draw_uml/plantuml/}{\texttt{ here}} and \href{https://blog.anoff.io/puml-cheatsheet.pdf}{\texttt{ here}}
+
+2.\+3 To preview UML diagrams within VS Code, you have to right click on the Editor and select "{}\+Preview Current Diagram"{}.
+
+
+
+Example\+:
+
+ 

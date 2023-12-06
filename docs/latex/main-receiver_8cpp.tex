@@ -1,0 +1,83 @@
+\doxysection{/\+Users/banditgawd/\+Dev/3d-\/pacman/esp32/src/main-\/receiver.cpp File Reference}
+\hypertarget{main-receiver_8cpp}{}\label{main-receiver_8cpp}\index{/Users/banditgawd/Dev/3d-\/pacman/esp32/src/main-\/receiver.cpp@{/Users/banditgawd/Dev/3d-\/pacman/esp32/src/main-\/receiver.cpp}}
+
+
+Receiver source file for ESP32.  
+
+
+{\ttfamily \#include $<$Arduino.\+h$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$esp\+\_\+now.\+h$>$}\newline
+{\ttfamily \#include $<$Wi\+Fi.\+h$>$}\newline
+{\ttfamily \#include $<$pacman\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$pacman.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structtest__struct}{test\+\_\+struct}}
+\begin{DoxyCompactList}\small\item\em Data structure to be received from Sender ESP32. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main-receiver_8cpp_a41a214fe5a751c34150bcdecd1bcf6f5}\label{main-receiver_8cpp_a41a214fe5a751c34150bcdecd1bcf6f5} 
+typedef struct \mbox{\hyperlink{structtest__struct}{test\+\_\+struct}} {\bfseries test\+\_\+struct}
+\begin{DoxyCompactList}\small\item\em Data structure to be received from Sender ESP32. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{main-receiver_8cpp_ad6e972502e97eda80da46e228a521d30}{On\+Data\+Recv}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}mac, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}incoming\+Data, int len)
+\begin{DoxyCompactList}\small\item\em Callback function whenever data is received. \end{DoxyCompactList}\item 
+\Hypertarget{main-receiver_8cpp_a4fc01d736fe50cf5b977f755b675f11d}\label{main-receiver_8cpp_a4fc01d736fe50cf5b977f755b675f11d} 
+void {\bfseries setup} ()
+\item 
+\Hypertarget{main-receiver_8cpp_afe461d27b9c48d5921c00d521181f12f}\label{main-receiver_8cpp_afe461d27b9c48d5921c00d521181f12f} 
+void {\bfseries loop} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main-receiver_8cpp_a3e0275617fa6f3b134c32c2442dbd682}\label{main-receiver_8cpp_a3e0275617fa6f3b134c32c2442dbd682} 
+\mbox{\hyperlink{structtest__struct}{test\+\_\+struct}} {\bfseries message}
+\item 
+\Hypertarget{main-receiver_8cpp_af94b5b2ba4a5625e13c7377cb2d174e1}\label{main-receiver_8cpp_af94b5b2ba4a5625e13c7377cb2d174e1} 
+std\+::vector$<$ \mbox{\hyperlink{class_pacman}{Pacman}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries pacmans}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Receiver source file for ESP32. 
+
+\begin{DoxyAuthor}{Author}
+Christian Pedrigal (\href{mailto:cpedrigal@scu.edu}{\texttt{ cpedrigal@scu.\+edu}}) 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+0.\+0.\+1 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+December 1, 2023
+\end{DoxyDate}
+\begin{DoxyCopyright}{Copyright}
+Copyright (c) 2023 
+\end{DoxyCopyright}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main-receiver_8cpp_ad6e972502e97eda80da46e228a521d30}\label{main-receiver_8cpp_ad6e972502e97eda80da46e228a521d30} 
+\index{main-\/receiver.cpp@{main-\/receiver.cpp}!OnDataRecv@{OnDataRecv}}
+\index{OnDataRecv@{OnDataRecv}!main-\/receiver.cpp@{main-\/receiver.cpp}}
+\doxysubsubsection{\texorpdfstring{OnDataRecv()}{OnDataRecv()}}
+{\footnotesize\ttfamily void On\+Data\+Recv (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{mac,  }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{incoming\+Data,  }\item[{int}]{len }\end{DoxyParamCaption})}
+
+
+
+Callback function whenever data is received. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mac} & \\
+\hline
+{\em incoming\+Data} & \\
+\hline
+{\em len} & \\
+\hline
+\end{DoxyParams}

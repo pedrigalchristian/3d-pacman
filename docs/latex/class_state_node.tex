@@ -1,0 +1,104 @@
+\doxysection{State\+Node Class Reference}
+\hypertarget{class_state_node}{}\label{class_state_node}\index{StateNode@{StateNode}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_state_node_a9aef2c56c231cf362c26fc3709f40575}{State\+Node}} ()
+\item 
+\mbox{\hyperlink{class_state_node_aee6a3723e3a2e6f779bcc9c9261e6c11}{State\+Node}} (std\+::string name)
+\item 
+std\+::string \mbox{\hyperlink{class_state_node_aa7f6d26083a0aa17738ab4bffe08d54a}{get\+Name}} ()
+\item 
+void \mbox{\hyperlink{class_state_node_a6fde551d3a22e88af9c1727a3a9990fc}{set\+Name}} (std\+::string new\+Name)
+\item 
+bool \mbox{\hyperlink{class_state_node_a3deb4147b2f79599ec09aa570a7be2da}{operator==}} (const \mbox{\hyperlink{class_state_node}{State\+Node}} \&rhs)
+\item 
+bool \mbox{\hyperlink{class_state_node_a60c86ef4fa176dde0a628f3278552e6f}{operator!=}} (const \mbox{\hyperlink{class_state_node}{State\+Node}} \&rhs)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_state_node_a9aef2c56c231cf362c26fc3709f40575}\label{class_state_node_a9aef2c56c231cf362c26fc3709f40575} 
+\index{StateNode@{StateNode}!StateNode@{StateNode}}
+\index{StateNode@{StateNode}!StateNode@{StateNode}}
+\doxysubsubsection{\texorpdfstring{StateNode()}{StateNode()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily State\+Node\+::\+State\+Node (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Default constructor for State class. Assigns string member to "{}"{} \Hypertarget{class_state_node_aee6a3723e3a2e6f779bcc9c9261e6c11}\label{class_state_node_aee6a3723e3a2e6f779bcc9c9261e6c11} 
+\index{StateNode@{StateNode}!StateNode@{StateNode}}
+\index{StateNode@{StateNode}!StateNode@{StateNode}}
+\doxysubsubsection{\texorpdfstring{StateNode()}{StateNode()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily State\+Node\+::\+State\+Node (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption})}
+
+Parametrized constructor for State class.
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & string to assign to class member name \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_state_node_aa7f6d26083a0aa17738ab4bffe08d54a}\label{class_state_node_aa7f6d26083a0aa17738ab4bffe08d54a} 
+\index{StateNode@{StateNode}!getName@{getName}}
+\index{getName@{getName}!StateNode@{StateNode}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily std\+::string State\+Node\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Accesses the name string class member variable.
+
+\begin{DoxyReturn}{Returns}
+string of name of State Node 
+\end{DoxyReturn}
+\Hypertarget{class_state_node_a60c86ef4fa176dde0a628f3278552e6f}\label{class_state_node_a60c86ef4fa176dde0a628f3278552e6f} 
+\index{StateNode@{StateNode}!operator"!=@{operator"!=}}
+\index{operator"!=@{operator"!=}!StateNode@{StateNode}}
+\doxysubsubsection{\texorpdfstring{operator"!=()}{operator!=()}}
+{\footnotesize\ttfamily bool State\+Node\+::operator!= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_state_node}{State\+Node}} \&}]{rhs }\end{DoxyParamCaption})}
+
+Overloads the not equals (!=) comparison boolean operator. Determined by the name string class member.
+
+
+\begin{DoxyParams}{Parameters}
+{\em rhs} & address of the \doxylink{class_state_node}{State\+Node} member on the RHS to compare to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true (1) if "{}this"{} \doxylink{class_state_node}{State\+Node} and RHS \doxylink{class_state_node}{State\+Node} have different name string. Else, false (0) 
+\end{DoxyReturn}
+\Hypertarget{class_state_node_a3deb4147b2f79599ec09aa570a7be2da}\label{class_state_node_a3deb4147b2f79599ec09aa570a7be2da} 
+\index{StateNode@{StateNode}!operator==@{operator==}}
+\index{operator==@{operator==}!StateNode@{StateNode}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily bool State\+Node\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_state_node}{State\+Node}} \&}]{rhs }\end{DoxyParamCaption})}
+
+Overloads the equals (==) comparison boolean operator. Determined by the name string class member.
+
+
+\begin{DoxyParams}{Parameters}
+{\em rhs} & address of the \doxylink{class_state_node}{State\+Node} member on the RHS to compare to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true (1) if "{}this"{} \doxylink{class_state_node}{State\+Node} and RHS \doxylink{class_state_node}{State\+Node} have same name string. Else, false (0) 
+\end{DoxyReturn}
+\Hypertarget{class_state_node_a6fde551d3a22e88af9c1727a3a9990fc}\label{class_state_node_a6fde551d3a22e88af9c1727a3a9990fc} 
+\index{StateNode@{StateNode}!setName@{setName}}
+\index{setName@{setName}!StateNode@{StateNode}}
+\doxysubsubsection{\texorpdfstring{setName()}{setName()}}
+{\footnotesize\ttfamily void State\+Node\+::set\+Name (\begin{DoxyParamCaption}\item[{std\+::string}]{new\+Name }\end{DoxyParamCaption})}
+
+Modifies the name string class member variable.
+
+
+\begin{DoxyParams}{Parameters}
+{\em string} & of new name of State Node \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/banditgawd/\+Dev/3d-\/pacman/lib/state\+\_\+node/state\+\_\+node.\+h\item 
+/\+Users/banditgawd/\+Dev/3d-\/pacman/lib/state\+\_\+node/state\+\_\+node.\+cpp\end{DoxyCompactItemize}

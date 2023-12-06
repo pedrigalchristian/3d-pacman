@@ -1,0 +1,229 @@
+\doxysection{/\+Users/banditgawd/\+Dev/3d-\/pacman/src/main-\/gameplay.cpp File Reference}
+\hypertarget{main-gameplay_8cpp}{}\label{main-gameplay_8cpp}\index{/Users/banditgawd/Dev/3d-\/pacman/src/main-\/gameplay.cpp@{/Users/banditgawd/Dev/3d-\/pacman/src/main-\/gameplay.cpp}}
+
+
+3D \doxylink{class_pacman}{Pacman} Gameplay using Distance Sensors and LED Arrays  
+
+
+{\ttfamily \#include $<$Arduino.\+h$>$}\newline
+{\ttfamily \#include $<$Standard\+Cplusplus.\+h$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$Liquid\+Crystal\+\_\+\+I2\+C.\+h$>$}\newline
+{\ttfamily \#include $<$Fast\+LED.\+h$>$}\newline
+{\ttfamily \#include $<$Ultrasonic.\+h$>$}\newline
+{\ttfamily \#include $<$Time\+Lib.\+h$>$}\newline
+{\ttfamily \#include $<$VL53\+L0\+X.\+h$>$}\newline
+{\ttfamily \#include $<$pacman\+\_\+config.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{main-gameplay_8cpp_a62cc34d7bf376f4f2da019bb79744f4b}{print\+Out}}(str,  var,  dlim)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main-gameplay_8cpp_a03e177a26876f42936bebd488a3b99d1}\label{main-gameplay_8cpp_a03e177a26876f42936bebd488a3b99d1} 
+enum \mbox{\hyperlink{main-gameplay_8cpp_a03e177a26876f42936bebd488a3b99d1}{State\+Index}} \{ \newline
+{\bfseries Insert2\+Coins\+Index} = 0
+, {\bfseries Insert1\+Coin\+Index} = 1
+, {\bfseries Press\+To\+Start\+Index} = 2
+, {\bfseries Score\+Index} = 4
+, \newline
+{\bfseries Reset\+Index} = 5
+ \}
+\begin{DoxyCompactList}\small\item\em state indexed by integers \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main-gameplay_8cpp_aceaa3d43bd9f6a5ff935e2c5d156a7af}\label{main-gameplay_8cpp_aceaa3d43bd9f6a5ff935e2c5d156a7af} 
+Ultrasonic {\bfseries right\+Sensor} (pacman\+\_\+config\+::ultrasonic\+Sensor.\+TRIG\+\_\+\+PIN, pacman\+\_\+config\+::ultrasonic\+Sensor.\+ECHO\+\_\+\+PIN)
+\begin{DoxyCompactList}\small\item\em HC-\/204 Sensor. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_affd3ddb91cf36ea9fed55ea22647dace}\label{main-gameplay_8cpp_affd3ddb91cf36ea9fed55ea22647dace} 
+void {\bfseries init\+UI} ()
+\begin{DoxyCompactList}\small\item\em Initialize LCD display. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_afbbae6624d990043964ed5029bb20e7c}\label{main-gameplay_8cpp_afbbae6624d990043964ed5029bb20e7c} 
+void {\bfseries game\+Play} ()
+\begin{DoxyCompactList}\small\item\em Function-\/based State Machine using Enum and state\+Names objects. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a184b92efbfe19334ca8ec730339d19fa}\label{main-gameplay_8cpp_a184b92efbfe19334ca8ec730339d19fa} 
+void {\bfseries init\+Fast\+LED} ()
+\begin{DoxyCompactList}\small\item\em Initializes LED Array. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main-gameplay_8cpp_af3c5d6f40bb389c3f83c90190e70fb70}{set\+Color}} (CRGB \texorpdfstring{$\ast$}{*}leds\+Pointer, int n, CRGB color)
+\begin{DoxyCompactList}\small\item\em Set color. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main-gameplay_8cpp_a40e86dc0543b59c070e36df0ff8213a1}{set\+Every\+Other\+Color}} (CRGB \texorpdfstring{$\ast$}{*}leds\+Pointer, int n, CRGB color)
+\begin{DoxyCompactList}\small\item\em Set every color to a new color. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main-gameplay_8cpp_a6de0b070dab9dd5b7b6da23593344bcb}{start\+LED}} (int sec)
+\begin{DoxyCompactList}\small\item\em Turns on Fast\+LED-\/based timer. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a528754e158e99aa6b6c224e2bae0d54a}\label{main-gameplay_8cpp_a528754e158e99aa6b6c224e2bae0d54a} 
+void {\bfseries map\+Distance\+To\+Led} ()
+\begin{DoxyCompactList}\small\item\em Map distances read by distance objects to leds. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main-gameplay_8cpp_af2ee56574a39fc79bad08035c21b02fd}{update\+Score}} ()
+\begin{DoxyCompactList}\small\item\em Updates score\+Num. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a223f4d2c33370aa8108c10626cd0bb8e}\label{main-gameplay_8cpp_a223f4d2c33370aa8108c10626cd0bb8e} 
+void {\bfseries init\+Sensors} ()
+\begin{DoxyCompactList}\small\item\em Initialize sensor ojects. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a4fc01d736fe50cf5b977f755b675f11d}\label{main-gameplay_8cpp_a4fc01d736fe50cf5b977f755b675f11d} 
+void {\bfseries setup} ()
+\begin{DoxyCompactList}\small\item\em Setup. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_afe461d27b9c48d5921c00d521181f12f}\label{main-gameplay_8cpp_afe461d27b9c48d5921c00d521181f12f} 
+void {\bfseries loop} ()
+\begin{DoxyCompactList}\small\item\em Main loop. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main-gameplay_8cpp_a0b3886fc5d22cd9c3db5f0da7b01a2ce}\label{main-gameplay_8cpp_a0b3886fc5d22cd9c3db5f0da7b01a2ce} 
+Liquid\+Crystal\+\_\+\+I2C {\bfseries lcd} = Liquid\+Crystal\+\_\+\+I2C(pacman\+\_\+config\+::lcd\+Display.\+ADDRESS, 20, 4)
+\begin{DoxyCompactList}\small\item\em LCD Object of 20x4 display. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a1b4f26a01e11d7eb2848bc41b0f6dd9d}\label{main-gameplay_8cpp_a1b4f26a01e11d7eb2848bc41b0f6dd9d} 
+CRGB {\bfseries leds} \mbox{[}NUM\+\_\+\+LEDS\mbox{]}
+\begin{DoxyCompactList}\small\item\em Led Array of type CRGB. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a08f90647fd17df5b2f4d81288714ebea}\label{main-gameplay_8cpp_a08f90647fd17df5b2f4d81288714ebea} 
+bool {\bfseries is\+Trampled\+Over} \mbox{[}NUM\+\_\+\+LEDS\mbox{]}
+\begin{DoxyCompactList}\small\item\em Boolean array that corresponds to leds object. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a5e0e6ff03b9ce3e3946bcaefd3d07964}\label{main-gameplay_8cpp_a5e0e6ff03b9ce3e3946bcaefd3d07964} 
+VL53\+L0X \texorpdfstring{$\ast$}{*} {\bfseries left\+Sensor} = new VL53\+L0X()
+\begin{DoxyCompactList}\small\item\em VL53\+L0X Time-\/of-\/\+Flight sensor. \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_af5bdc6545ba4404a9862bda0cdd51333}\label{main-gameplay_8cpp_af5bdc6545ba4404a9862bda0cdd51333} 
+uint8\+\_\+t {\bfseries score\+Num}
+\begin{DoxyCompactList}\small\item\em score \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a7b161729d2f8cc9a6a9f4a6701fff44a}\label{main-gameplay_8cpp_a7b161729d2f8cc9a6a9f4a6701fff44a} 
+int {\bfseries state\+Index} = 0
+\begin{DoxyCompactList}\small\item\em current state \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_a310b81698c5731cf1109a4abc4f3194a}\label{main-gameplay_8cpp_a310b81698c5731cf1109a4abc4f3194a} 
+uint8\+\_\+t {\bfseries curr\+Time} = 0
+\begin{DoxyCompactList}\small\item\em current time \end{DoxyCompactList}\item 
+\Hypertarget{main-gameplay_8cpp_aa6d059b07fe044de3cf827f3e741a390}\label{main-gameplay_8cpp_aa6d059b07fe044de3cf827f3e741a390} 
+uint8\+\_\+t {\bfseries start\+Time} = 0
+\begin{DoxyCompactList}\small\item\em starting time \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{main-gameplay_8cpp_a6f3f52d426c72e36996af76c96f70dca}{state\+Names}} \mbox{[}$\,$\mbox{]}
+\begin{DoxyCompactList}\small\item\em Strings associate with State. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+3D \doxylink{class_pacman}{Pacman} Gameplay using Distance Sensors and LED Arrays 
+
+State-\/\+Machine-\/oriented file containing behaviors between LED Array, distance sensor objects, LCD display.
+
+Software objects include a timer (based on the polling method), score, states, and boolean array of trampled\+Over leds.
+
+HOW TO PLAY\+:
+\begin{DoxyEnumerate}
+\item Insert 2 Coins
+\item Press Joystick to Start Game
+\item Drive "{}\+Pacman"{} Car object around Map to turn all Leds to Green within time limit.
+\item Timer ends, score is posted, and game resets.
+\end{DoxyEnumerate}
+
+\begin{DoxyAuthor}{Author}
+Christian Pedrigal (\href{mailto:cpedrigal@scu.edu}{\texttt{ cpedrigal@scu.\+edu}}) 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+v0.\+0.\+1 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+December 3, 2023 
+\end{DoxyDate}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{main-gameplay_8cpp_a62cc34d7bf376f4f2da019bb79744f4b}\label{main-gameplay_8cpp_a62cc34d7bf376f4f2da019bb79744f4b} 
+\index{main-\/gameplay.cpp@{main-\/gameplay.cpp}!printOut@{printOut}}
+\index{printOut@{printOut}!main-\/gameplay.cpp@{main-\/gameplay.cpp}}
+\doxysubsubsection{\texorpdfstring{printOut}{printOut}}
+{\footnotesize\ttfamily \#define print\+Out(\begin{DoxyParamCaption}\item[{}]{str,  }\item[{}]{var,  }\item[{}]{dlim }\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ Serial.print(str);\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Serial.print(var);\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Serial.print(dlim)}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main-gameplay_8cpp_af3c5d6f40bb389c3f83c90190e70fb70}\label{main-gameplay_8cpp_af3c5d6f40bb389c3f83c90190e70fb70} 
+\index{main-\/gameplay.cpp@{main-\/gameplay.cpp}!setColor@{setColor}}
+\index{setColor@{setColor}!main-\/gameplay.cpp@{main-\/gameplay.cpp}}
+\doxysubsubsection{\texorpdfstring{setColor()}{setColor()}}
+{\footnotesize\ttfamily void set\+Color (\begin{DoxyParamCaption}\item[{CRGB \texorpdfstring{$\ast$}{*}}]{leds\+Pointer,  }\item[{int}]{n,  }\item[{CRGB}]{color }\end{DoxyParamCaption})}
+
+
+
+Set color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em leds\+Pointer} & GRGB\texorpdfstring{$\ast$}{*} array \\
+\hline
+{\em color} & CRGB color \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main-gameplay_8cpp_a40e86dc0543b59c070e36df0ff8213a1}\label{main-gameplay_8cpp_a40e86dc0543b59c070e36df0ff8213a1} 
+\index{main-\/gameplay.cpp@{main-\/gameplay.cpp}!setEveryOtherColor@{setEveryOtherColor}}
+\index{setEveryOtherColor@{setEveryOtherColor}!main-\/gameplay.cpp@{main-\/gameplay.cpp}}
+\doxysubsubsection{\texorpdfstring{setEveryOtherColor()}{setEveryOtherColor()}}
+{\footnotesize\ttfamily void set\+Every\+Other\+Color (\begin{DoxyParamCaption}\item[{CRGB \texorpdfstring{$\ast$}{*}}]{leds\+Pointer,  }\item[{int}]{n,  }\item[{CRGB}]{color }\end{DoxyParamCaption})}
+
+
+
+Set every color to a new color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em leds\+Pointer} & GRGB\texorpdfstring{$\ast$}{*} array \\
+\hline
+{\em color} & CRGB color \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main-gameplay_8cpp_a6de0b070dab9dd5b7b6da23593344bcb}\label{main-gameplay_8cpp_a6de0b070dab9dd5b7b6da23593344bcb} 
+\index{main-\/gameplay.cpp@{main-\/gameplay.cpp}!startLED@{startLED}}
+\index{startLED@{startLED}!main-\/gameplay.cpp@{main-\/gameplay.cpp}}
+\doxysubsubsection{\texorpdfstring{startLED()}{startLED()}}
+{\footnotesize\ttfamily void start\+LED (\begin{DoxyParamCaption}\item[{int}]{sec }\end{DoxyParamCaption})}
+
+
+
+Turns on Fast\+LED-\/based timer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sec} & A integer that defines which color to set and if tehy are blinking \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main-gameplay_8cpp_af2ee56574a39fc79bad08035c21b02fd}\label{main-gameplay_8cpp_af2ee56574a39fc79bad08035c21b02fd} 
+\index{main-\/gameplay.cpp@{main-\/gameplay.cpp}!updateScore@{updateScore}}
+\index{updateScore@{updateScore}!main-\/gameplay.cpp@{main-\/gameplay.cpp}}
+\doxysubsubsection{\texorpdfstring{updateScore()}{updateScore()}}
+{\footnotesize\ttfamily int update\+Score (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Updates score\+Num. 
+
+\begin{DoxyReturn}{Returns}
+Number of Green LEDs 
+\end{DoxyReturn}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{main-gameplay_8cpp_a6f3f52d426c72e36996af76c96f70dca}\label{main-gameplay_8cpp_a6f3f52d426c72e36996af76c96f70dca} 
+\index{main-\/gameplay.cpp@{main-\/gameplay.cpp}!stateNames@{stateNames}}
+\index{stateNames@{stateNames}!main-\/gameplay.cpp@{main-\/gameplay.cpp}}
+\doxysubsubsection{\texorpdfstring{stateNames}{stateNames}}
+{\footnotesize\ttfamily std\+::string state\+Names\mbox{[}$\,$\mbox{]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ }
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \textcolor{stringliteral}{"{}Insert\ 2\ Coins"{}},}
+\DoxyCodeLine{\ \ \textcolor{stringliteral}{"{}Insert\ 1\ Coin"{}},}
+\DoxyCodeLine{\ \ \textcolor{stringliteral}{"{}Press\ to\ Start!"{}},}
+\DoxyCodeLine{\ \ \textcolor{stringliteral}{"{}Score"{}}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Strings associate with State. 
+
