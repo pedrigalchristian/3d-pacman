@@ -1,3 +1,14 @@
+/**
+ * @file main-menu_display.cpp
+ * @brief Prototype of the coin-and-start menu on the LCD
+ *        (PlatformIO env: menu_display).
+ *
+ * Uses MenuGraph to move from "Insert 2 Coins" to "Insert 1 Coin" to
+ * "Press to Start!" to "Play!" as coins are inserted and the joystick button
+ * is pressed.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <Arduino.h> // boilerplate include files
 #include <StandardCplusplus.h>
 #include <serstream>
@@ -23,6 +34,10 @@ StateNode insert2Coins("Insert 2 Coins");
 MenuGraph menu(insert2Coins);
 
 
+/**
+ * @brief Configure the joystick and coin pins, build the menu graph, and
+ *        start the LCD.
+ */
 void setup()
 {
     Serial.begin(115200);
@@ -45,6 +60,10 @@ void setup()
 
 }
 
+/**
+ * @brief Show the current menu state and advance it on a coin or button
+ *        press.
+ */
 void loop()
 {
 

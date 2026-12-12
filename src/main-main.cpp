@@ -1,3 +1,17 @@
+/**
+ * @file main-main.cpp
+ * @brief Scratch program for checking the state classes and serial output
+ *        (PlatformIO env: main).
+ *
+ * Creates the menu StateNode objects and prints a few configuration values
+ * over Serial. The MenuGraph wiring is commented out.
+ *
+ * @warning References pacman_config::playerOne and pwmLimits, which only
+ *          exist in the ESP32 pacman_config.h, so it does not build for the
+ *          Uno as is.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <Arduino.h>
 
 #include <StandardCplusplus.h>
@@ -12,11 +26,15 @@
 
 #include <pacman_config.h>
 
+// Route std::cout to the Arduino Serial port.
 namespace std
 {
     ohserialstream cout(Serial);
 }
 
+/**
+ * @brief Build the menu states and print test values over Serial.
+ */
 void setup()
 {
     // Create states
@@ -53,6 +71,7 @@ void setup()
     std::cout << F("Hi my name is ") << myNameIs << std::endl;
 }
 
+/** @brief Unused. */
 void loop()
 {
     

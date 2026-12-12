@@ -1,3 +1,19 @@
+/**
+ * @file main-ble.cpp
+ * @brief ESP-NOW multi-peer send test (PlatformIO env: ble).
+ *
+ * Registers up to three peers and sends a random (x, y) test packet to all
+ * of them every two seconds. Despite the name, this uses ESP-NOW over Wi-Fi,
+ * not Bluetooth.
+ *
+ * @warning broadcastAddress2 and broadcastAddress3 are unfinished
+ *          placeholders, so this file does not compile until they are filled
+ *          in.
+ *
+ * Based on the Random Nerd Tutorials ESP-NOW one-to-many example.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <Arduino.h>
 #include <iostream>
 #include <vector>
@@ -16,6 +32,7 @@ uint8_t broadcastAddress1[] = {0x08, 0xD1, 0xF9, 0x34, 0x98, 0xA8};
 uint8_t broadcastAddress2[] = {0xFF, , , , , };
 uint8_t broadcastAddress3[] = {0xFF, , , , , };
 
+/// Payload sent to every peer.
 typedef struct test_struct {
   int x;
   int y;
@@ -37,6 +54,9 @@ void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
   Serial.println(status == ESP_NOW_SEND_SUCCESS ? "Delivery Success" : "Delivery Fail");
 }
  
+/**
+ * @brief Start Wi-Fi station mode and ESP-NOW, then register each peer.
+ */
 void setup() {
   Serial.begin(115200);
  
@@ -72,6 +92,9 @@ void setup() {
   }
 }
  
+/**
+ * @brief Send a random test packet to all peers every two seconds.
+ */
 void loop() {
   test.x = random(0,20);
   test.y = random(0,20);

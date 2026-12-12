@@ -1,3 +1,13 @@
+/**
+ * @file main-single_tof_reader.cpp
+ * @brief Stream readings from one VL53L0X time-of-flight sensor
+ *        (PlatformIO env: single_tof_reader).
+ *
+ * Uses the Pololu VL53L0X library in continuous mode and prints the range in
+ * millimetres every 100 ms.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <Arduino.h>
 
 #include <StandardCplusplus.h>
@@ -13,6 +23,10 @@ VL53L0X* lox = new VL53L0X();
 //VL53L0X lox;
 
 
+/**
+ * @brief Enable the sensor via its XSHUT pin (5), retry init until it
+ *        responds, then start continuous ranging.
+ */
 void setup()
 {
     Serial.begin(115200);
@@ -30,6 +44,7 @@ void setup()
     //lox.startContinuous();
 };
 
+/** @brief Print the latest range (mm). */
 void loop()
 {
     Serial.println(lox->readRangeContinuousMillimeters());

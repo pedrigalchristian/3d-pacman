@@ -1,3 +1,9 @@
+/**
+ * @file state_node.cpp
+ * @brief Implementation of StateNode.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <state_node.h> // #include "state_node.h"
 
 /**

@@ -1,3 +1,13 @@
+/**
+ * @file main-testing.cpp
+ * @brief Scratch program for testing libraries on the Uno
+ *        (PlatformIO env: testing).
+ *
+ * Declares the same globals as the gameplay prototypes but only prints a
+ * test value over Serial.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <Arduino.h> // boilerplate include files
 #include <StandardCplusplus.h>
 #include <serstream>
@@ -58,6 +68,7 @@ void setEveryOtherColor(CRGB* ledsPointer, int n, CRGB color);
 void startLED();
 
 
+/** @brief Open Serial and print a test value. */
 void setup(void)
 {
   Serial.begin(115200);
@@ -70,6 +81,7 @@ void setup(void)
   */
 }
 
+/** @brief Unused. */
 void loop(void)
 {
 }

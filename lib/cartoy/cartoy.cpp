@@ -1,10 +1,20 @@
 // pacman.cpp
+/**
+ * @file cartoy.cpp
+ * @brief Implementation of CarToy: motor direction, speed, and joystick
+ *        steering.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 
 #include <cartoy.h>
 #include <pacman_config.h>
 
 
-
+/**
+ * @brief Store the driver pins, set them as outputs, and take the driver out
+ *        of standby.
+ */
 CarToy::CarToy(uint16_t inAOnePin,
                uint16_t inATwoPin,
                uint16_t pwmAPin,
@@ -31,9 +41,10 @@ CarToy::CarToy(uint16_t inAOnePin,
     Arduino_h::digitalWrite(m_standByPin, HIGH);
 };
 
+/** @brief Default destructor; no resources to release. */
 CarToy::~CarToy() = default;
 
-// Accessors
+// Accessors: last commanded direction/speeds, and live reads of the direction pins.
 uint16_t CarToy::getDirection() const { return m_dir; }
 uint16_t CarToy::getSpeedA() const { return m_speedA; }
 uint16_t CarToy::getSpeedB() const { return m_speedB; }
@@ -44,6 +55,10 @@ uint16_t CarToy::getinBTwoValue() const { return Arduino_h::digitalRead(m_inBTwo
 
 
 // Modifiers
+/**
+ * @brief Set both motors to spin forward.
+ * @return DIRECTION::FORWARD
+ */
 uint16_t CarToy::moveForward()
 {
     digitalWrite(this->m_inAOnePin, HIGH);
@@ -57,6 +72,10 @@ uint16_t CarToy::moveForward()
 
 }
 
+/**
+ * @brief Set both motors to spin in reverse.
+ * @return DIRECTION::REVERSE
+ */
 uint16_t CarToy::moveBackward()
 {
     digitalWrite(this->m_inAOnePin, LOW);
@@ -75,6 +94,15 @@ uint16_t CarToy::moveBackward()
 * +Y ==> drive forwards ==> increase both speedA and speedB equally
 * -X ==> drive left ==> increase A (right) and decrease B (left)
 * +X ==> drive right ==> increase B (right) and decrease A (left)
+*
+* @brief Steer the car from a joystick reading.
+*
+* Clamps both axes to the analog limits, maps Y onto a common forward/reverse
+* speed, then adds or subtracts the mapped X value to turn. Speeds below the
+* joystick floor are set to 0 before being written as PWM.
+*
+* @param x Joystick X reading.
+* @param y Joystick Y reading.
 */
 
 void CarToy::move(int x, int y)              
