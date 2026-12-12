@@ -1,4 +1,13 @@
 // pacman.cpp
+/**
+ * @file pacman.cpp
+ * @brief Retired out-of-line implementation of Pacman.
+ *
+ * Everything below is commented out: the class is now defined inline in
+ * pacman.h. Kept for reference only.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 /*
 #include <pacman.h>
 #include <pacman_config.h>

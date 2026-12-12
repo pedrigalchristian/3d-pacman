@@ -1,7 +1,11 @@
 /**
  * @file main-sender.cpp
  * @author Christian Pedrigal (cpedrigal@scu.edu)
- * @brief Sender Source File from ESP32
+ * @brief Sender Source File from ESP32 (PlatformIO env: sender)
+ *
+ * Runs on the base-station ESP32. Reads the player's joystick and
+ * broadcasts each (x, y) sample over ESP-NOW to the ESP32 on the car, which
+ * runs main-receiver.cpp.
  * @version 0.0.1
  * @date December 1, 2023
  * 
@@ -39,8 +43,8 @@ esp_now_peer_info_t peerInfo;
 /**
  * @brief Callback function whenever data has been sent. Udpdates status.
  * 
- * @param mac_addr 
- * @param status 
+ * @param mac_addr MAC address of the peer the packet was sent to
+ * @param status Whether the packet was delivered
  */
 void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
   char macStr[18];
@@ -54,7 +58,8 @@ void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
 }
 
 /**
- * @brief Setup function
+ * @brief Setup function: joystick pins, Wi-Fi station mode, ESP-NOW, and the
+ *        receiver registered as a peer.
  * 
  */
 void setup() {
@@ -92,7 +97,7 @@ void setup() {
 }
 
 /**
- * @brief Main loop
+ * @brief Main loop: read the joystick and send it to the receiver.
  * 
  */
 void loop() {

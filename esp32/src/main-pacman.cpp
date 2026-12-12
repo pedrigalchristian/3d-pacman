@@ -1,3 +1,13 @@
+/**
+ * @file main-pacman.cpp
+ * @brief Motor bench test for the Pacman car (PlatformIO env: pacman).
+ *
+ * Drives the car straight forward, then straight back, switching direction
+ * every two seconds, to check the motor wiring and driver without a
+ * joystick or wireless link.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <Arduino.h>
 #include <iostream>
 #include <vector>
@@ -12,11 +22,13 @@
 #define X_PIN 35
 #define Y_PIN 34
 
+/// Print a label, a value, and a delimiter on one Serial line.
 #define print(str, var, dlim) \
     Serial.print(str); \
     Serial.print(var); \
     Serial.print(dlim)
 
+// Polling timer: the direction flips every `diff` seconds.
 int sec = second();
 int pollTime = 0;
 int diff = 2;
@@ -27,6 +39,9 @@ direction prevd;
 std::vector<Pacman*> pacmans;
 int x, y = 0;
 
+/**
+ * @brief Create the car from the playerOne pin map and set up the joystick pins.
+ */
 void setup()
 {
     Serial.begin(115200);
@@ -44,6 +59,9 @@ void setup()
 
 };
 
+/**
+ * @brief Every `diff` seconds, drive at `speed` and flip the direction.
+ */
 void loop()
 {
     //x = Arduino_h::analogRead(X_PIN);

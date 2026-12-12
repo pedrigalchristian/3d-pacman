@@ -1,3 +1,11 @@
+/**
+ * @file main-rfid_reader.cpp
+ * @brief Read MIFARE Classic card IDs with an MFRC522 reader
+ *        (PlatformIO env: rfid_reader).
+ *
+ * Unmodified MFRC522 library example, kept to test the RFID reader as a
+ * possible coin replacement. The original notice follows.
+ */
 /*
  * --------------------------------------------------------------------------------------------------------------------
  * Example sketch/program showing how to read new NUID from a PICC to serial.
@@ -47,6 +55,7 @@ void printDec(byte *, byte);
 void printHex(byte *, byte);
 
 
+/** @brief Start SPI and the reader, and set the default key (all 0xFF). */
 void setup() { 
   Serial.begin(115200);
   SPI.begin(); // Init SPI bus
@@ -62,6 +71,10 @@ void setup() {
   Serial.println("Next!");
 }
  
+/**
+ * @brief When a new card is presented, print its type and its ID in hex
+ *        and decimal.
+ */
 void loop() {
 
   // Reset the loop if no new card present on the sensor/reader. This saves the entire process when idle.

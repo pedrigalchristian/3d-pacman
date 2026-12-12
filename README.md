@@ -21,6 +21,8 @@ A simple mechatronics project that resembles a pacman eating circles in a map.
 * [Concept](#concept)
 * [Implementation](#implementation)
 * [Schematics](#schematics)
+* [Repository Layout](#repository-layout)
+* [Building and Uploading](#building-and-uploading)
 * [Videos](#videos)
 
 ## Concept
@@ -146,11 +148,86 @@ Main Source code is found in `/src/main-gameplay.cpp`. The parameters, includied
  To see full Doxygen and C++ Ddocumentation, open `./docs/html/index.html` with your browser, such as Google Chrome or Microsoft Edge.
 
 
-## Videos
-Video demonstration for this project can be found alongside this document in the following locations:
+## Repository Layout
 
-* Demo (`./img/demo.mov`)
-* Wifi Capability (`./img/wireless.mov`)
+The repository holds two PlatformIO projects: one for the Arduino Uno that
+runs the game, and one (in `esp32/`) for the wireless controller boards.
+
+```
+.
+├── platformio.ini            # Arduino Uno project: one [env] per src/main-*.cpp
+├── include/
+│   ├── config.h              # Structs describing each peripheral's pins
+│   ├── pacman_config.h       # Pin assignments and game constants (edit to rewire)
+│   └── event.h               # Menu events used by MenuGraph
+├── lib/
+│   ├── menu_graph/           # MenuGraph: event-driven menu state machine
+│   ├── state_node/           # StateNode: one named menu state
+│   ├── cartoy/, pacman/      # Two-motor car drivers (TB6612FNG)
+│   ├── joy_stick/            # Joystick wrapper (work in progress)
+│   └── distance_reader.h     # Distance-to-LED base class (work in progress)
+├── src/
+│   ├── main-gameplay.cpp     # Final game: coins, LCD, sensors, LEDs, score
+│   └── main-*.cpp            # Prototypes and hardware tests (one per env)
+├── esp32/
+│   ├── platformio.ini        # ESP32 project
+│   ├── include/, lib/        # ESP32 copies of the config and car classes
+│   └── src/
+│       ├── main-sender.cpp   # Base ESP32: reads joystick, sends over ESP-NOW
+│       ├── main-receiver.cpp # Car ESP32: receives joystick, drives motors
+│       └── main-*.cpp        # Motor, MAC address, and multi-peer tests
+├── docs/                     # Doxygen output, SOPs, and UML diagram
+└── img/                      # Photos, schematic, and demo videos
+```
+
+| Environment | Board | What it runs |
+|---|---|---|
+| `gameplay` | Uno | The full game (use this one) |
+| `menu_display` | Uno | LCD coin/start menu prototype |
+| `light_section_display` | Uno | Menu plus LED countdown prototype |
+| `single_tof_reader` | Uno | Stream one VL53L0X sensor |
+| `distance_reader`, `multidistance_reader` | Uno | Multiple VL53L0X sensors on one bus |
+| `i2c_scanner` | Uno | List I2C device addresses |
+| `rfid_reader` | Uno | MFRC522 card reader test |
+| `main`, `testing` | Uno | Scratch programs |
+| `sender` | ESP32 | Joystick transmitter |
+| `receiver` | ESP32 | Car motor controller |
+| `pacman` | ESP32 | Motor forward/reverse bench test |
+| `get_wifi_addr` | ESP32 | Print the board's MAC address |
+| `ble` | ESP32 | ESP-NOW multi-peer test (incomplete) |
+
+## Building and Uploading
+
+Install [PlatformIO](https://platformio.org/) (see
+`docs/SOP-Install-PlatformIO-IDE-Core.md`). Each environment builds only its
+own `src/main-<env>.cpp`, so always pass `-e`:
+
+```bash
+# Game board (Arduino Uno)
+pio run -e gameplay -t upload
+pio device monitor            # 115200 baud
+
+# Wireless controller boards
+cd esp32
+pio run -e receiver -t upload   # ESP32 on the car
+pio run -e sender -t upload     # ESP32 in the base
+```
+
+Before flashing the sender, run `get_wifi_addr` on the car's ESP32 and copy
+its MAC address into `broadcastAddress1` in `esp32/src/main-sender.cpp`.
+
+To add a new program, copy `src/main-template.cpp` to `src/main-<name>.cpp`
+and add an `[env:<name>]` section to `platformio.ini`
+(see `docs/SOP-Create-New-Source-Codes.txt`).
+
+To regenerate the API documentation, run `cd docs && doxygen Doxyfile`.
+
+## Videos
+The demo videos are too large for GitHub (over 100 MB), so they are kept
+outside the repository in OneDrive under `Pictures/Projects/Pacman-3D/`:
+
+* `demo.mov`: gameplay demo
+* `wireless.mov`: wireless (ESP-NOW) car control
 
 
 ## Troubleshooting

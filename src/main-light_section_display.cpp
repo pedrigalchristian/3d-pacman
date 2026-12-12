@@ -1,3 +1,13 @@
+/**
+ * @file main-light_section_display.cpp
+ * @brief Prototype that combines the LCD menu with an LED countdown timer
+ *        (PlatformIO env: light_section_display).
+ *
+ * After two coins and a button press the LED strip shows the time left:
+ * solid green for 30 s, blinking for the next 30 s, then red.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <Arduino.h> // boilerplate include files
 #include <StandardCplusplus.h>
 #include <serstream>
@@ -50,6 +60,7 @@ void startLED();
 // TESTING
 void gamePlay();
 
+/** @brief Start Serial, the menu UI, and the LED strip. */
 void setup()
 {
     Serial.begin(115200);
@@ -57,6 +68,7 @@ void setup()
     initFastLED();
 }
 
+/** @brief Advance the menu, and run the LED timer once the score state is reached. */
 void loop()
 {
   // if (prePlayUI() == "Play!")
@@ -75,11 +87,13 @@ void loop()
 
 
 //////////////////////////////////////////////////////////////////////
+/** @brief Block for one second. */
 void allowOneSec()
 {
   delay(1000);
 }
 
+/** @brief Block for half a second. */
 void allowHalfSec() 
 {
   delay(500);
@@ -87,6 +101,10 @@ void allowHalfSec()
 
 //////////////////////////////////////////////////////////////////////
 
+/**
+ * @brief Configure input pins, build the menu graph, and show the first
+ *        state on the LCD.
+ */
 void initUI()
 {
   pinMode(pacman_config::joyStick.SW_PIN, INPUT);
@@ -112,6 +130,10 @@ void initUI()
   lcd.print(currrentState.c_str());
 }
 
+/**
+ * @brief Handle coin and button input before the game starts.
+ * @return The current menu state's name, or "Play!" once the game has started.
+ */
 std::string prePlayUI()
 { 
   if (menu.getCurrentState().getName() == "Play!" || menu.getCurrentState().getName().at(0) == 'S')
@@ -150,6 +172,7 @@ std::string prePlayUI()
   return menu.getCurrentState().getName();;
 }
 
+/** @brief Move from "Play!" to the score state and show it on the LCD. */
 void gamePlayUI()
 {
   if (menu.getCurrentState().getName() == "Play!")
@@ -178,6 +201,10 @@ void gamePlayUI()
 
 }
 
+/**
+ * @brief Read the inputs, advance the menu, and count button presses as
+ *        points while in the score state.
+ */
 void gamePlay()
 {
   int x = analogRead(pacman_config::joyStick.X_PIN); // returns a value between 0 and 255?
@@ -231,6 +258,7 @@ void gamePlay()
 
 //////////////////////////////////////////////////////////////////////
 
+/** @brief Register the LED strip with FastLED and reset the timer. */
 void initFastLED()
 {
   FastLED.addLeds<NEOPIXEL, DATA_PIN>(leds, NUM_LEDS);
@@ -238,6 +266,12 @@ void initFastLED()
   sec = 0;
 }
 
+/**
+ * @brief Set every LED to one color.
+ * @param ledsPointer LED array
+ * @param n Number of LEDs
+ * @param color Color to apply
+ */
 void setColor(CRGB* ledsPointer, int n, CRGB color)
 {
   for (int i = 0; i < n; i++)
@@ -247,6 +281,12 @@ void setColor(CRGB* ledsPointer, int n, CRGB color)
 }
 
 
+/**
+ * @brief Set every odd-indexed LED to one color.
+ * @param ledsPointer LED array
+ * @param n Number of LEDs
+ * @param color Color to apply
+ */
 void setEveryOtherColor(CRGB* ledsPointer, int n, CRGB color)
 {
   for (int i = 0; i < n; i++)
@@ -258,6 +298,11 @@ void setEveryOtherColor(CRGB* ledsPointer, int n, CRGB color)
   } 
 }
 
+/**
+ * @brief Advance the LED countdown by one tick (about one second).
+ *
+ * Green for ticks 1-30, blinking green for 31-59, red after 60.
+ */
 void startLED()
 {
   sec += 1;

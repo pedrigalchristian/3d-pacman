@@ -1,3 +1,14 @@
+/**
+ * @file main-multidistance_reader.cpp
+ * @brief Read up to four VL53L0X sensors in several modes
+ *        (PlatformIO env: multidistance_reader).
+ *
+ * Adapted from the Adafruit_VL53L0X "vl53l0x_multi_extended" example.
+ * Sensors are woken one at a time via their shutdown pins and given unique
+ * I2C addresses. Commands typed into the serial monitor (d, a, g, c, followed
+ * by an optional cycle time) switch between synchronous, asynchronous,
+ * GPIO-interrupt, and continuous read modes.
+ */
 #include <Arduino.h>
 
 #include <Adafruit_VL53L0X.h>
@@ -15,6 +26,7 @@
 #define SENSOR4_WIRE Wire
 #endif
 // Setup mode for doing reads
+/// Read strategy selected from the serial monitor.
 typedef enum {
   RUN_MODE_DEFAULT = 1,
   RUN_MODE_ASYNC,
@@ -25,6 +37,7 @@ typedef enum {
 runmode_t run_mode = RUN_MODE_DEFAULT;
 uint8_t show_command_list = 1;
 
+/// Wiring and run-time state for one sensor.
 typedef struct {
   Adafruit_VL53L0X *psensor; // pointer to object
   TwoWire *pwire;
@@ -84,6 +97,9 @@ uint32_t sensor_last_cycle_time;
     Initialize sensor #2 with lox.begin(new_i2c_address) Pick any number but
    0x29 and whatever you set the first sensor to
 */
+/**
+ * @brief Wake each sensor in turn and assign its I2C address; halts if none respond.
+ */
 void Initialize_sensors() {
   bool found_any_sensors = false;
   // Set all shutdown pins low to shutdown sensors
@@ -112,6 +128,7 @@ void Initialize_sensors() {
 //====================================================================
 // Simple Sync read sensors.
 //====================================================================
+/** @brief Read every sensor one after another and print ranges and timings. */
 void read_sensors() {
   // First use simple function
   uint16_t ranges_mm[COUNT_SENSORS];
@@ -148,6 +165,7 @@ void read_sensors() {
 //====================================================================
 // ASync read sensors.
 //====================================================================
+/** @brief Start all sensors, then poll until each finishes, and print results. */
 void timed_async_read_sensors() {
   // First use simple function
   uint16_t ranges_mm[COUNT_SENSORS];
@@ -191,6 +209,7 @@ void timed_async_read_sensors() {
 //====================================================================
 // ASync read sensors.
 //====================================================================
+/** @brief Like timed_async_read_sensors() but waits on each sensor's interrupt pin. */
 void timed_async_read_gpio() {
   // First use simple function
   uint16_t ranges_mm[COUNT_SENSORS];
@@ -249,6 +268,10 @@ void timed_async_read_gpio() {
 // Continuous range test code
 //===============================================================
 
+/**
+ * @brief Put every sensor in continuous ranging mode.
+ * @param cycle_time Measurement period in ms (0 means 100 ms)
+ */
 void start_continuous_range(uint16_t cycle_time) {
   if (cycle_time == 0)
     cycle_time = 100;
@@ -261,6 +284,7 @@ void start_continuous_range(uint16_t cycle_time) {
   sensor_last_cycle_time = millis();
 }
 
+/** @brief Stop continuous ranging on every sensor. */
 void stop_continuous_range() {
   Serial.println(F("Stop Continuous range mode"));
   for (uint8_t i = 0; i < COUNT_SENSORS; i++) {
@@ -269,6 +293,10 @@ void stop_continuous_range() {
   delay(100); // give time for it to complete.
 }
 
+/**
+ * @brief Collect finished continuous readings and print a row once all
+ *        sensors report (or after 1 s).
+ */
 void Process_continuous_range() {
 
   uint16_t mask = 1;
@@ -320,6 +348,7 @@ void Process_continuous_range() {
 //====================================================================
 // Setup
 //====================================================================
+/** @brief Configure shutdown/interrupt pins and initialize the sensors. */
 void setup() {
   Serial.begin(115200);
   Wire.begin();
@@ -348,6 +377,7 @@ void setup() {
 //====================================================================
 // loop
 //====================================================================
+/** @brief Handle serial mode commands, then run the selected read mode. */
 void loop() {
   if (Serial.available()) {
     uint16_t cycle_time = 0;

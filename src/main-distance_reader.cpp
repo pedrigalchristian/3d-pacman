@@ -1,3 +1,13 @@
+/**
+ * @file main-distance_reader.cpp
+ * @brief Read three VL53L0X sensors on one I2C bus
+ *        (PlatformIO env: distance_reader).
+ *
+ * Each sensor boots with the same I2C address, so the sketch holds all of
+ * them in reset with their XSHUT pins, then wakes them one at a time and
+ * gives each a unique address (0x30, 0x31, 0x32). Adapted from the Robojax
+ * dual-sensor example; the original notice is kept below.
+ */
 #include <Arduino.h>
 
 /*
@@ -137,6 +147,9 @@ void setID() {
 
 }
 
+/**
+ * @brief Take one reading from each sensor and print it in millimetres.
+ */
 void read_dual_sensors() {
   
   lox1->rangingTest(&measure1, true); // pass in 'true' to get debug data printout!
@@ -176,6 +189,7 @@ void read_dual_sensors() {
   Serial.println();
 }
 
+/** @brief Hold all sensors in reset, then assign their addresses. */
 void setup() {
   Serial.begin(115200);
 
@@ -200,6 +214,7 @@ void setup() {
  
 }
 
+/** @brief Print all three readings once per second. */
 void loop() {
    
   read_dual_sensors();

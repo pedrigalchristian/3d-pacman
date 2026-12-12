@@ -1,7 +1,11 @@
 /**
  * @file main-receiver.cpp
  * @author Christian Pedrigal (cpedrigal@scu.edu)
- * @brief Receiver source file for ESP32
+ * @brief Receiver source file for ESP32 (PlatformIO env: receiver)
+ *
+ * Runs on the ESP32 mounted on the car. Each ESP-NOW packet from
+ * main-sender.cpp carries a joystick (x, y) sample, which is passed straight
+ * to Pacman::move2() to drive the motors.
  * @version 0.0.1
  * @date December 1, 2023
  * 
@@ -35,9 +39,9 @@ std::vector<Pacman*> pacmans;
 /**
  * @brief Callback function whenever data is received
  * 
- * @param mac 
- * @param incomingData 
- * @param len 
+ * @param mac MAC address of the sender
+ * @param incomingData Raw packet bytes (a test_struct)
+ * @param len Packet length in bytes
  */
 void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
   memcpy(&message, incomingData, sizeof(message));
@@ -51,6 +55,10 @@ void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
   pacmans[0]->move2(message.x, message.y);
 }
  
+/**
+ * @brief Create the car, start Wi-Fi station mode and ESP-NOW, and register
+ *        the receive callback.
+ */
 void setup() {
   
   // Initialize Serial Monitor
@@ -80,6 +88,9 @@ void setup() {
   esp_now_register_recv_cb(OnDataRecv);
 }
  
+/**
+ * @brief Nothing to do: all work happens in OnDataRecv().
+ */
 void loop() {
 
 }

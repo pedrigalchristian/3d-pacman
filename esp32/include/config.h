@@ -1,8 +1,18 @@
 // config.h
+/**
+ * @file config.h
+ * @brief Plain structs that group the pin assignments and limits of each
+ *        hardware peripheral (ESP32 copy).
+ *
+ * Concrete instances are declared in pacman_config.h.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #pragma once
 #include <Arduino.h>
 
 
+/** @brief TB6612FNG motor-driver pins for one car (two motors, A and B). */
 struct PLAYER_PINS
 {
     uint16_t IN1_A_PIN;
@@ -15,6 +25,7 @@ struct PLAYER_PINS
 
 };
 
+/** @brief Ranges used to map joystick readings onto motor PWM duty cycles. */
 struct PWM_LIMITS
 {
     float PWM_MIN;
@@ -23,11 +34,13 @@ struct PWM_LIMITS
     float ANALOG_MAX;
 };
 
+/** @brief Data pin for an LED strip. */
 struct LIGHT_PINS
 {
     uint16_t DATA_PIN;
 };
 
+/** @brief I2C bus pins and device address. */
 struct I2C_PINS
 {
     uint16_t SDA_PIN;
@@ -35,17 +48,20 @@ struct I2C_PINS
     uint16_t ADDRESS;
 };
 
+/** @brief CH-926 coin acceptor signal pin. */
 struct COIN_ACCEPTOR_PINS
 {
     uint16_t TRIGGER_PIN;
 };
 
+/** @brief Two-wire (TM1637-style) 7-segment display pins. */
 struct DIGIT_DISPLAY_PINS
 {
     uint16_t DATA_PIN;
     uint16_t CLK_PIN;
 };
 
+/** @brief Analog joystick pins and the thresholds that turn it into a D-pad. */
 struct JOYSTICK_PINS
 {
     uint16_t SW_PIN;
@@ -56,6 +72,7 @@ struct JOYSTICK_PINS
     uint16_t FLOOR_VAL;
 };
 
+/** @brief Trigger pins for an MP3 sound module (one pin per clip). */
 struct MP3_PLAYER_PINS
 {
     uint16_t AUDIO_1_PIN;
@@ -67,6 +84,7 @@ struct MP3_PLAYER_PINS
     uint16_t AUDIO_7_PIN;
 };
 
+/** @brief 16-channel analog demultiplexer pins (signal, 4 select lines, enable). */
 struct DEMUX_PINS
 {
     uint16_t SIG_PIN;
@@ -77,6 +95,7 @@ struct DEMUX_PINS
     uint16_t ENC_PIN;
 };
 
+/** @brief I2C multiplexer (TCA9548A-style) bus and address-select pins. */
 struct DEMUX_12C_PINS
 {
     uint16_t SDA_PIN;
@@ -87,6 +106,7 @@ struct DEMUX_12C_PINS
 
 };
 
+/** @brief Serial link pins on the primary controller (Arduino Uno). */
 struct PRIMARY_CONTROLLER
 {
 
@@ -96,6 +116,7 @@ struct PRIMARY_CONTROLLER
 };
 
 
+/** @brief Serial link pins on the secondary controller (base ESP32). */
 struct SECONDARY_CONTROLLER
 {
     uint16_t PRIMARY_CONTROLLER_PIN_TX;
@@ -104,11 +125,13 @@ struct SECONDARY_CONTROLLER
     uint16_t TERTIARY_CONTROLLER_PIN_RX;
 };
 
+/** @brief Serial link pins on the tertiary controller (ESP32 on the car). */
 struct TERTIARY_CONTROLLER
 {
     uint16_t SECONDARY_CONTROLLER_PIN_TX;
     uint16_t SECONDARY_CONTROLLER_PIN_RX;
 };
 
+/** @brief Drive direction reported by the car classes. */
 enum DIRECTION : uint16_t { FORWARD = 1, REVERSE = 0 };
 

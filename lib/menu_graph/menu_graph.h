@@ -1,3 +1,9 @@
+/**
+ * @file menu_graph.h
+ * @brief Event-driven state machine for the game menu.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #pragma once
 #ifndef MENU_GRAPH
 #define MENU_GRAPH
@@ -6,10 +12,17 @@
 #include <event.h> // #include "event.h"
 #include <map>
 
-class MenuGraph 
+/**
+ * @brief Directed graph of StateNode objects whose edges are labelled by Event.
+ *
+ * Calling transition() follows the edge for the given event out of the
+ * current state.
+ */
+class MenuGraph
 {
     private:
-        StateNode currentState;
+        StateNode currentState; ///< The state the menu is in now.
+        /// Outer key: state name. Inner map: event -> next state.
         std::map<std::string, std::map<Event, StateNode>> adjacencyMap;
     public:
         MenuGraph();
