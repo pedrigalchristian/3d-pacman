@@ -21,7 +21,6 @@ A simple mechatronics project that resembles a pacman eating circles in a map.
 * [Concept](#concept)
 * [Implementation](#implementation)
 * [Schematics](#schematics)
-* [Videos](#videos)
 
 ## Concept
 **Three-Dimensional Pacman** is a simple, mechatronics project that is gameified for users to control a car around a map in order to "collect" LEDs. 
@@ -145,12 +144,6 @@ Main Source code is found in `/src/main-gameplay.cpp`. The parameters, includied
 
  To see full Doxygen and C++ Ddocumentation, open `./docs/html/index.html` with your browser, such as Google Chrome or Microsoft Edge.
 
-
-## Videos
-Video demonstration for this project can be found alongside this document in the following locations:
-
-* Demo (`./img/demo.mov`)
-* Wifi Capability (`./img/wireless.mov`)
 
 
 ## Troubleshooting
