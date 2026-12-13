@@ -1,3 +1,9 @@
+/**
+ * @file menu_graph.cpp
+ * @brief Implementation of MenuGraph.
+ *
+ * @author Christian Pedrigal (cpedrigal@scu.edu)
+ */
 #include <menu_graph.h> // #include "menu_graph.h"
 #include <iostream>
 #include <vector>

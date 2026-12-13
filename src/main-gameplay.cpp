@@ -17,6 +17,9 @@
  * @author Christian Pedrigal (cpedrigal@scu.edu)
  * @version v0.0.1
  * @date   December 3, 2023
+ *
+ * PlatformIO env: gameplay (Arduino Uno). This is the program used in the
+ * final build.
  */
 
 #include <Arduino.h>
@@ -31,6 +34,7 @@
 
 #include <pacman_config.h>
 
+/// Print a label, a value, and a delimiter on one Serial line.
 #define printOut(str, var, dlim) \
     Serial.print(str); \
     Serial.print(var); \
@@ -313,8 +317,9 @@ void initFastLED()
 }
 
 /**
-* @brief Set color 
+* @brief Set every LED that has not been collected to one color
 * @param ledsPointer GRGB* array 
+* @param n Number of LEDs in the array
 * @param color CRGB color
 */
 void setColor(CRGB* ledsPointer, int n, CRGB color)
@@ -329,8 +334,9 @@ void setColor(CRGB* ledsPointer, int n, CRGB color)
 }
 
 /**
-* @brief Set every color to a new color
+* @brief Set every odd-indexed LED that has not been collected to a new color
 * @param ledsPointer GRGB* array 
+* @param n Number of LEDs in the array
 * @param color CRGB color
 */
 void setEveryOtherColor(CRGB* ledsPointer, int n, CRGB color)
@@ -376,6 +382,10 @@ void startLED(int sec)
 
 /**
 * @brief Map distances read by distance objects to leds
+*
+* Converts each sensor's distance into an LED index along its path, turns
+* that LED green, and marks it collected. Reaching the middle of the "H"
+* also lights the crossbar LEDs.
 */
 void mapDistanceToLed()
 {
