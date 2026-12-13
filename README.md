@@ -23,7 +23,6 @@ A simple mechatronics project that resembles a pacman eating circles in a map.
 * [Schematics](#schematics)
 * [Repository Layout](#repository-layout)
 * [Building and Uploading](#building-and-uploading)
-* [Videos](#videos)
 
 ## Concept
 **Three-Dimensional Pacman** is a simple, mechatronics project that is gameified for users to control a car around a map in order to "collect" LEDs. 
@@ -221,13 +220,6 @@ and add an `[env:<name>]` section to `platformio.ini`
 (see `docs/SOP-Create-New-Source-Codes.txt`).
 
 To regenerate the API documentation, run `cd docs && doxygen Doxyfile`.
-
-## Videos
-The demo videos are too large for GitHub (over 100 MB), so they are kept
-outside the repository in OneDrive under `Pictures/Projects/Pacman-3D/`:
-
-* `demo.mov`: gameplay demo
-* `wireless.mov`: wireless (ESP-NOW) car control
 
 
 ## Troubleshooting
